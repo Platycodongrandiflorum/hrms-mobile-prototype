@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>HRMS 企业版 · 移动端一体化原型</title>
 <style>
 /* ==========================================================================
@@ -284,6 +284,7 @@ ul{margin:0;padding:0;list-style:none}
 .frow{display:flex;align-items:center;gap:12px;padding:0 14px;min-height:48px;border-bottom:1px solid var(--divider);width:100%;text-align:left}
 .frow:last-child{border-bottom:0}
 .frow__l{width:78px;flex:none;font-size:13px;color:var(--palette-neutral-7)}
+.form--wide-label .frow__l{width:96px;white-space:nowrap}
 .frow__l i{color:var(--palette-error-6);font-style:normal;margin-right:3px}
 .frow__v{flex:1;font-size:13px;color:var(--foreground);display:flex;align-items:center;gap:6px;min-width:0}
 .frow__v span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -342,10 +343,24 @@ ul{margin:0;padding:0;list-style:none}
 /* 搜索条 */
 .searchbar{display:flex;align-items:center;gap:8px;margin:0 var(--m-pad) 10px;height:36px;padding:0 12px;border-radius:var(--radius-full);background:var(--palette-neutral-2);color:var(--tertiary-foreground);font-size:13px}
 .searchbar--top{margin:10px var(--m-pad) 12px}
+.searchbar--field{background:#fff;border:1px solid var(--border);color:var(--foreground)}
+.searchbar--field:focus-within{border-color:var(--palette-primary-3);box-shadow:0 0 0 3px var(--palette-primary-1)}
+.searchbar--field input{flex:1;min-width:0;border:0;background:transparent;font-size:13px;font-family:inherit;outline:none;color:var(--foreground)}
+.searchbar--field input::placeholder{color:var(--tertiary-foreground)}
+.searchbar--field input::-webkit-search-cancel-button{-webkit-appearance:none}
 
 /* 空状态 */
 .empty{display:flex;flex-direction:column;align-items:center;padding:64px 24px;gap:12px;color:var(--muted-foreground);font-size:13px}
 .empty svg{color:var(--palette-neutral-4)}
+
+/* 详情屏空模板：未选择对象时才出现，正文与底栏整体让位 */
+.body[data-empty="1"]>*:not(.empty-detail){display:none!important}
+.empty-detail{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:78px 30px 40px}
+.empty-detail__i{width:60px;height:60px;border-radius:50%;background:var(--palette-neutral-2);display:grid;place-items:center;color:var(--palette-neutral-5)}
+.empty-detail__i svg{width:27px;height:27px}
+.empty-detail b{display:block;margin-top:18px;font-size:14px;font-weight:600;color:var(--foreground)}
+.empty-detail p{display:block;margin-top:8px;font-size:12.5px;color:var(--muted-foreground);line-height:1.65}
+.empty-detail button{margin-top:20px;height:36px;padding:0 18px;border-radius:var(--radius-full);border:1px solid var(--palette-primary-3);background:var(--accent);font-size:13px;color:var(--primary);font-weight:500}
 
 /* 即时通讯 */
 .msgs{padding:12px 14px 8px;display:flex;flex-direction:column;gap:14px;min-height:100%;justify-content:flex-end}
@@ -611,6 +626,24 @@ ul{margin:0;padding:0;list-style:none}
 .wgrp.is-on{color:var(--primary);font-weight:500}
 .wgrp.is-on i{background:var(--primary);border-color:var(--primary);color:#fff}
 
+/* 测算记录：列表编辑态 */
+.calc-chk{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--palette-neutral-4);flex:none;display:none;place-items:center;color:transparent;background:#fff}
+.calc-chk svg{width:11px;height:11px}
+.is-editing .calc-chk{display:grid}
+.is-editing .calc-row.is-sel .calc-chk{background:var(--primary);border-color:var(--primary);color:#fff}
+.is-editing .calc-row .chev{display:none}
+.calc-row.is-sel{background:var(--palette-primary-1)}
+.btn[disabled]{opacity:.42;pointer-events:none}
+
+/* 算薪费率折叠区 */
+.csr-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--divider)}
+.csr-cell{background:#fff;padding:0 12px;height:36px;min-width:0;display:flex;align-items:center;gap:6px}
+.csr-cell i{flex:none;font-style:normal;font-size:12px;color:var(--muted-foreground);white-space:nowrap}
+.csr-cell>div{flex:1;min-width:0;display:flex;align-items:center;gap:3px}
+.csr-cell input{flex:1;min-width:0;width:100%;height:26px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:0 6px;font-size:12.5px;font-family:inherit;outline:none;background:var(--palette-neutral-1);color:var(--foreground);text-align:right}
+.csr-cell input:focus{border-color:var(--primary)}
+.csr-cell span{font-size:11px;color:var(--muted-foreground);flex:none}
+
 /* 规则表 */
 .rtab{display:flex;align-items:center;padding:11px 14px;border-bottom:1px solid var(--divider);font-size:12.5px}
 .rtab:last-child{border-bottom:0}
@@ -660,6 +693,42 @@ ul{margin:0;padding:0;list-style:none}
 .check.is-done .check__b{background:var(--primary);border-color:var(--primary);color:#fff}
 .check span:not(.check__b){flex:1;font-size:13px;line-height:1.5}
 .check.is-done span:not(.check__b){color:var(--muted-foreground);text-decoration:line-through}
+/* ==========================================================================
+   手机模式：手机上打开时铺满真机全屏（自动触发，或 URL 加 ?m=1 强制）
+   ========================================================================== */
+.m-mode{--m-safe:env(safe-area-inset-bottom,0px)}
+html.m-mode,html.m-mode body{height:100%;overflow:hidden;background:#f5f5f5}
+.m-mode .shell{display:block;min-height:0;height:100dvh;overflow:hidden}
+.m-mode .stage{padding:0;height:100dvh;min-width:0;display:block;overflow:hidden}
+.m-mode .stage__hd,.m-mode .stage__cap{display:none}
+.m-mode .phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}
+.m-mode .statusbar{height:env(safe-area-inset-top,0px);min-height:0;padding:0;overflow:hidden;background:#fff}
+.m-mode .statusbar>*{display:none}
+.m-mode .actbar{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.m-mode .tabbar,.m-mode .chatbar,.m-mode .mtabbar{padding-bottom:env(safe-area-inset-bottom,0px)}
+
+/* 手机模式下的页面目录：默认收进左侧抽屉，靠悬浮钮唤出 */
+.m-mode .tree{
+  position:fixed;left:0;top:0;bottom:0;height:100dvh;width:272px;z-index:60;
+  padding-top:env(safe-area-inset-top,0px);
+  transform:translateX(-102%);transition:transform .24s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 40px rgba(0,0,0,.2);
+}
+.m-mode .tree.is-open{transform:none}
+.mnav-btn{display:none}
+.m-mode .mnav-btn{
+  display:grid;position:fixed;right:10px;bottom:calc(104px + env(safe-area-inset-bottom,0px));
+  width:38px;height:38px;border-radius:50%;background:rgba(22,22,24,.42);color:#fff;
+  place-items:center;z-index:70;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 3px 10px rgba(0,0,0,.18);opacity:.92;
+}
+.mnav-btn svg{width:18px;height:18px}
+.mnav-mask{display:none}
+.m-mode .mnav-mask{
+  display:block;position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:55;
+  opacity:0;pointer-events:none;transition:opacity .24s;
+}
+.m-mode .mnav-mask.is-on{opacity:1;pointer-events:auto}
 </style>
 </head>
 <body>
@@ -775,9 +844,9 @@ ul{margin:0;padding:0;list-style:none}
         <section class="screen" data-group="总览" data-module="应用中心" data-title="应用 · 全部模块" data-nav="应用" data-tab="apps" data-id="m-apps"
           data-note="应用 Tab 是全部模块的索引页：按分组列出 20 个入口，点任意一个跳到该模块首页。这一屏同时充当原型的「目录」，评审时可以把它当导航台用。">
           <div class="body">
-            <div class="searchbar searchbar--top">
+            <div class="searchbar searchbar--top searchbar--field" id="appSearch">
               <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
-              搜索应用
+              <input type="search" placeholder="搜索应用，如：审批、工资条" autocomplete="off" aria-label="搜索应用">
             </div>
 
             <div class="sec-hd" style="padding-top:4px"><h2>日常办公</h2><em>8 个模块</em></div>
@@ -824,9 +893,9 @@ ul{margin:0;padding:0;list-style:none}
         <section class="screen" data-group="日常办公" data-module="审批管理" data-title="发起申请 · 选择类型" data-id="m-apply" data-nav="发起申请|back" data-mtab="approve"
           data-note="按业务分类的三列宫格，一屏能看全 15 个模板；搜索只在模板超过 20 个时才真正需要。模板的增删与业务类型注册留在 PC。">
           <div class="body">
-            <div class="searchbar searchbar--top" data-tip="原型示意：模板搜索未接入">
+            <div class="searchbar searchbar--top searchbar--field" data-search=".tpl">
               <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
-              搜索模板名称
+              <input type="search" placeholder="搜索模板名称" autocomplete="off" aria-label="搜索模板名称">
             </div>
 
             <div class="sec-hd"><h2>假勤</h2></div>
@@ -921,9 +990,9 @@ ul{margin:0;padding:0;list-style:none}
             <button data-filter="抄送">抄送我<i>3</i></button>
           </div>
           <div class="body">
-            <div class="searchbar searchbar--top" data-tip="原型示意：搜索面板未接入">
+            <div class="searchbar searchbar--top searchbar--field" data-search=".cell">
               <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
-              搜索人名、标题、内容
+              <input type="search" placeholder="搜索人名、标题、内容" autocomplete="off" aria-label="搜索人名、标题、内容">
             </div>
             <div class="filterbar">
               <button data-sheet="tplPicker"><span id="tplFilterLabel">模板类型</span>
@@ -940,7 +1009,7 @@ ul{margin:0;padding:0;list-style:none}
 
             <div class="group-hd" data-cat="待处理"><b>待我处理</b><em>1 项</em></div>
             <section class="card">
-              <button class="cell" data-cat="请假 待处理 假勤" data-go="ap-detail">
+              <button class="cell" data-cat="请假 待处理 假勤" data-doc="1" data-st="todo" data-no="AP2026112400042" data-who="张伟" data-dept="产品部 · 产品经理 · 工号 10238" data-t="11-24 09:12" data-amt="2 天 / 16 小时" data-why="陪同家人就医，行程已安排，工作已与同组李萌交接" data-say="" data-f="请假类型|年假（剩余 8 天）@@请假时间|2026-11-24 09:00 至 11-25 18:00@@时长|2 天 / 16 小时（自动计算）@@事由|陪同家人就医，行程已安排，工作已与同组李萌交接" data-file="行程单.jpg" data-impact="同意后将扣减张伟年假 2 天，并自动同步至 11-24 至 11-25 的考勤记录。">
                 <span class="cell__i app__i--ok"><svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></svg></span>
                 <div class="cell__t"><b>张伟的请假申请 · 年假 2 天</b><span>产品部 · 11-24 至 11-25 · 1 分钟前</span></div>
                 <span class="tag tag--warning">待审批</span>
@@ -1052,7 +1121,7 @@ ul{margin:0;padding:0;list-style:none}
           </div>
           <div class="body">
             <div class="group-hd" data-cat="审批中"><b>审批中</b><em>2 项</em></div>
-            <button class="todo" data-doc="1" data-st="mine" data-no="AP2026112200137" data-who="李思远" data-dept="总部人力资源部 · 人事经理" data-t="11-22 09:12" data-amt="2 天 / 16 小时" data-why="陪同家人就医，工作已与李萌交接" data-say="当前节点：王芳（HRBP）待审批">
+            <button class="todo" data-doc="1" data-st="mine" data-no="AP2026112200137" data-who="李思远" data-dept="总部人力资源部 · 人事经理" data-t="11-22 09:12" data-amt="2 天 / 16 小时" data-why="陪同家人就医，工作已与李萌交接" data-say="李思远（直属上级）已同意，当前节点：王芳（HRBP）">
               <div class="todo__hd"><span class="tag tag--primary">请假</span><span class="todo__time">11-22 09:12</span></div>
               <p class="todo__title" data-cat="审批中">年假 2 天（11-24 至 11-25）</p>
               <p class="todo__meta">当前节点：李思远 · 待审批　|　已流转 1 / 3 个节点</p>
@@ -1061,7 +1130,7 @@ ul{margin:0;padding:0;list-style:none}
                 <span class="btn btn--ghost">撤回</span>
               </div>
             </button>
-            <button class="todo" data-doc="1" data-st="mine" data-no="AP2026112100118" data-who="李思远" data-dept="总部人力资源部 · 人事经理" data-t="11-21 18:30" data-amt="¥2,860.00" data-why="上海出差 2 天交通与住宿" data-say="当前节点：王芳（HRBP）待审批">
+            <button class="todo" data-doc="1" data-st="mine" data-no="AP2026112100118" data-who="李思远" data-dept="总部人力资源部 · 人事经理" data-t="11-21 18:30" data-amt="¥2,860.00" data-why="上海出差 2 天交通与住宿" data-say="财务复核 · 待处理，预计 11-24 前完成">
               <div class="todo__hd"><span class="tag tag--warning">报销</span><span class="todo__time">11-20 18:40</span></div>
               <p class="todo__title" data-cat="审批中">差旅报销 ¥2,860（杭州 · 2 天）</p>
               <p class="todo__meta">当前节点：财务复核 · 待处理　|　预计 11-24 前完成</p>
@@ -1072,7 +1141,7 @@ ul{margin:0;padding:0;list-style:none}
             </button>
 
             <div class="group-hd" data-cat="已完成"><b>已完成</b><em>1 项</em></div>
-            <button class="todo" data-doc="1" data-st="mine" data-no="AP2026111700064" data-who="李思远" data-dept="总部人力资源部 · 人事经理" data-t="11-17 09:40" data-amt="6 小时" data-why="11-16 系统上线值守" data-say="当前节点：王芳（HRBP）待审批">
+            <button class="todo" data-doc="1" data-st="done" data-no="AP2026111700064" data-who="李思远" data-dept="总部人力资源部 · 人事经理" data-t="11-17 09:40" data-amt="6 小时" data-why="11-16 系统上线值守" data-say="王芳（HRBP）· 已同意 · 11-18 21:40，已计入 11 月加班工时">
               <div class="todo__hd"><span class="tag tag--outline">加班</span><span class="todo__time">11-18 21:15</span></div>
               <p class="todo__title" data-cat="已完成">周末加班 6 小时（11-16）</p>
               <p class="todo__meta">审批通过 · 已计入当月加班工时</p>
@@ -1082,7 +1151,7 @@ ul{margin:0;padding:0;list-style:none}
               </div>
             </button>
             <div class="group-hd" data-cat="已驳回"><b>已驳回</b><em>1 项</em></div>
-            <button class="todo" data-doc="1" data-st="mine" data-no="AP2026111400031" data-who="李思远" data-dept="总部人力资源部 · 人事经理" data-t="11-14 15:10" data-amt="¥3,200.00" data-why="采购人体工学椅 4 把" data-say="当前节点：王芳（HRBP）待审批">
+            <button class="todo" data-doc="1" data-st="reject" data-no="AP2026111400031" data-who="李思远" data-dept="总部人力资源部 · 人事经理" data-t="11-14 15:10" data-amt="¥3,200.00" data-why="采购人体工学椅 4 把" data-say="单价高于框架协议价 1,180 元/把，请走供应商渠道后重新提交">
               <div class="todo__hd"><span class="tag tag--outline">采购</span><span class="todo__time">11-12 10:02</span></div>
               <p class="todo__title" data-cat="已驳回">办公椅采购 4 把 ¥3,200</p>
               <p class="todo__meta" style="color:var(--palette-error-7)">驳回原因：单价高于框架协议，请走供应商渠道</p>
@@ -1095,64 +1164,10 @@ ul{margin:0;padding:0;list-style:none}
           </div>
         </section>
 
-        <!-- ============================ 审批：详情 ============================ -->
-        <section class="screen" data-group="日常办公" data-module="审批管理" data-title="审批详情 · 待我处理" data-nav="请假申请|back" data-sb="onwhite" data-id="ap-detail"
-          data-note="详情页不保留 Tab（层级高于一级页）。底部固定操作条 + 安全区，当前节点高亮；操作前把连带影响直白写出来，避免误批。">
-          <div class="body">
-            <div style="background:#fff;padding:4px 16px 16px">
-              <span class="tag tag--warning" style="height:26px;padding:0 10px;border-radius:999px">待我审批</span>
-              <div style="margin-top:11px;font-size:12px;color:rgba(0,0,0,.45)">单号 <span class="mono" style="color:rgba(0,0,0,.88)">AP2026112200137</span> · 提交于 11-22 09:12</div>
-            </div>
-            <div class="card" style="margin-top:-6px">
-              <div class="cell" style="padding:14px">
-                <div class="avatar">张</div>
-                <div class="cell__t"><b style="font-weight:600">张伟</b><span>产品部 · 产品经理 · 工号 10238</span></div>
-                <span class="tag tag--error">加急</span>
-              </div>
-            </div>
-            <section class="card">
-              <div class="card__hd"><h2>申请信息</h2></div>
-              <dl class="fields">
-                <div class="field"><dt>请假类型</dt><dd>年假 <small>（剩余 8 天）</small></dd></div>
-                <div class="field"><dt>请假时间</dt><dd>2026-11-24 09:00 至 11-25 18:00</dd></div>
-                <div class="field"><dt>时长</dt><dd>2 天 / 16 小时</dd></div>
-                <div class="field"><dt>事由</dt><dd>陪同家人就医，行程已安排，工作已与同组李萌交接。</dd></div>
-                <div class="field"><dt>附件</dt><dd><span class="file"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5 11.8 19.7a4.5 4.5 0 0 1-6.4-6.4l8.5-8.5a3 3 0 0 1 4.3 4.3l-8.5 8.5a1.5 1.5 0 0 1-2.1-2.1l7.8-7.8"/></svg>行程单.jpg</span></dd></div>
-              </dl>
-            </section>
-            <section class="card">
-              <div class="card__hd"><h2>审批流程</h2></div>
-              <ul class="flow">
-                <li class="is-done"><span class="flow__dot"></span><div class="flow__t"><b>张伟 · 提交申请</b><span>产品部 · 产品经理</span></div><span class="flow__tm">09:12</span></li>
-                <li class="is-now"><span class="flow__dot"></span><div class="flow__t"><b>李思远 · 待审批</b><span>直属上级 · 当前节点</span></div><span class="flow__tm">待处理</span></li>
-                <li><span class="flow__dot"></span><div class="flow__t"><b>王芳 · 待审批</b><span>HRBP · 上一节点通过后自动流转</span></div><span class="flow__tm">—</span></li>
-                <li><span class="flow__dot"></span><div class="flow__t"><b>归档</b><span>同步至考勤与年假余额</span></div><span class="flow__tm">—</span></li>
-              </ul>
-            </section>
-            <section class="card">
-              <div class="card__hd"><h2>抄送</h2></div>
-              <div style="display:flex;align-items:center;gap:8px;padding:12px 16px 16px">
-                <div class="avatar avatar--sm avatar--purple">王</div>
-                <div class="avatar avatar--sm avatar--cyan">刘</div>
-                <span class="f12 muted">王芳、刘洋（审批通过后可见）</span>
-              </div>
-            </section>
-            <div class="tipbar">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-top:2px;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.01"/></svg>
-              <span>同意后将扣减张伟年假 2 天，并自动同步至 11-24 至 11-25 的考勤记录。</span>
-            </div>
-            <div class="gap16"></div>
-          </div>
-          <footer class="actbar">
-            <button class="actbar__more"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg></button>
-            <button class="btn btn--default">驳回</button>
-            <button class="btn btn--primary">同意</button>
-          </footer>
-        </section>
 
-        <!-- ============================ 审批：单据详情（只读，四态共用） ============================ -->
-        <section class="screen" data-group="日常办公" data-module="审批管理" data-title="单据详情 · 只读" data-id="m-doc" data-nav="单据详情|back"
-          data-note="已处理、抄送、我提交的三种场景共用一屏，靠状态区分：已处理给结论与意见，抄送只提示知悉并给「确认已读」，我提交的给进度与撤回/催办。">
+        <!-- ============================ 审批：详情（五态共用一套骨架） ============================ -->
+        <section class="screen" data-group="日常办公" data-module="审批管理" data-title="审批详情 · 五种状态" data-id="m-doc" data-nav="审批详情|back"
+          data-note="待我审批、已同意、已驳回、抄送我、我提交的五种场景共用一套骨架：状态色、字段组、流转节点、结论块、底部动作都随状态变。待我审批额外给抄送与影响提示，不再另开一屏。">
           <div class="body">
             <div style="background:#fff;padding:4px 16px 16px">
               <span class="tag tag--success" id="docTag" style="height:26px;padding:0 10px;border-radius:999px">已同意</span>
@@ -1166,7 +1181,7 @@ ul{margin:0;padding:0;list-style:none}
             </div>
             <section class="card">
               <div class="card__hd"><h2>申请信息</h2></div>
-              <dl class="fields">
+              <dl class="fields" id="docFields">
                 <div class="field"><dt>金额 / 内容</dt><dd id="docAmt">—</dd></div>
                 <div class="field"><dt>事由</dt><dd id="docWhy">—</dd></div>
                 <div class="field"><dt>提交时间</dt><dd id="docT">—</dd></div>
@@ -1181,6 +1196,20 @@ ul{margin:0;padding:0;list-style:none}
               <div class="card__hd"><h2>流转记录</h2></div>
               <ul class="flow" id="docFlow" style="padding-top:14px"></ul>
             </section>
+
+            <section class="card" id="docCcCard" style="display:none">
+              <div class="card__hd"><h2>抄送</h2></div>
+              <div style="display:flex;align-items:center;gap:8px;padding:12px 16px 16px">
+                <div class="avatar avatar--sm avatar--purple">王</div>
+                <div class="avatar avatar--sm avatar--cyan">刘</div>
+                <span class="f12 muted" id="docCcTxt">王芳、刘洋（审批通过后可见）</span>
+              </div>
+            </section>
+
+            <div class="tipbar" id="docImpact" style="display:none">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-top:2px;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.01"/></svg>
+              <span id="docImpactTxt">—</span>
+            </div>
             <div class="gap16"></div>
           </div>
           <footer class="actbar" id="docAct">
@@ -1869,9 +1898,9 @@ ul{margin:0;padding:0;list-style:none}
         <section class="screen" data-group="日常办公" data-module="即时通讯" data-title="消息 · 会话列表" data-id="m-im" data-nav="消息" data-tab="msg"
           data-note="会话列表把「审批卡片消息」和普通聊天混排，这是移动端 IM 与 PC 最大的差别：手机上不希望为了批一条单据切三个 App。">
           <div class="body">
-            <div class="searchbar searchbar--top">
+            <div class="searchbar searchbar--top searchbar--field" data-search=".cell">
               <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
-              搜索会话、联系人
+              <input type="search" placeholder="搜索会话、联系人" autocomplete="off" aria-label="搜索会话、联系人">
             </div>
             <div class="card">
               <button class="cell" data-go="chat">
@@ -1949,7 +1978,7 @@ ul{margin:0;padding:0;list-style:none}
               <div class="msg">
                 <div class="avatar avatar--sm avatar--purple">王</div>
                 <div>
-                  <div class="cardmsg" data-go="ap-detail" style="cursor:pointer">
+                  <div class="cardmsg" data-doc="1" data-st="todo" data-no="AP2026112400042" data-who="张伟" data-dept="产品部 · 产品经理 · 工号 10238" data-t="11-24 09:12" data-amt="2 天 / 16 小时" data-why="陪同家人就医，行程已安排，工作已与同组李萌交接" data-say="" data-f="请假类型|年假（剩余 8 天）@@请假时间|2026-11-24 09:00 至 11-25 18:00@@时长|2 天 / 16 小时（自动计算）@@事由|陪同家人就医，行程已安排，工作已与同组李萌交接" data-file="行程单.jpg" data-impact="同意后将扣减张伟年假 2 天，并自动同步至 11-24 至 11-25 的考勤记录。" style="cursor:pointer">
                     <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px">
                       <span class="tag tag--primary" style="height:20px">审批</span>
                       <span class="f12 muted">AP2026112200137</span>
@@ -1982,8 +2011,8 @@ ul{margin:0;padding:0;list-style:none}
         </section>
 
         <!-- ============================ 系统消息：列表 ============================ -->
-        <section class="screen" data-group="日常办公" data-module="即时通讯" data-title="系统消息 · 列表" data-id="m-sysmsg" data-nav="系统消息|back" data-write="m-sysmsg" data-write-text="全部已读"
-          data-note="系统消息是「发生了什么」的事件流，不是待办：处理完不消失，只标已读。点条目进详情，详情里再给一个去处理的入口。">
+        <section class="screen" data-group="日常办公" data-module="通知中心" data-title="系统消息 · 列表" data-id="m-sysmsg" data-nav="系统消息|back" data-write="m-sysmsg" data-write-text="全部已读"
+          data-note="通知中心与即时通讯分开：IM 是人和人的对话，这里是系统事件流。系统消息只做留痕、不承担处理，点进去看原文与关联单据，再给一个去台账的入口。">
           <div class="chips" style="padding-top:12px">
             <span class="chip is-on" data-filter="all">全部 5</span>
             <span class="chip" data-filter="审批">审批 1</span>
@@ -1994,7 +2023,7 @@ ul{margin:0;padding:0;list-style:none}
           </div>
           <div class="body">
             <section class="card">
-              <button class="cell" data-msg="1" data-cat="审批" data-ttl="张伟的请假申请待你审批" data-type="审批通知" data-time="10 分钟前" data-body="张伟提交了年假申请，需你在 6 小时内处理，超时将自动流转到下一节点。" data-card="请假 · 年假 2 天|11-24 09:00 至 11-25 18:00|产品部 · 张伟" data-act="去审批" data-target="ap-detail">
+              <button class="cell" data-msg="1" data-cat="审批" data-ttl="张伟的请假申请待你审批" data-type="审批通知" data-time="10 分钟前" data-body="张伟提交了年假申请，需你在 6 小时内处理，超时将自动流转到下一节点。" data-card="请假 · 年假 2 天|11-24 09:00 至 11-25 18:00|产品部 · 张伟" data-act="去处理" data-target="m-approvals">
                 <span class="cell__i app__i--purple"><svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
                 <div class="cell__t"><b>张伟的请假申请待你审批</b><span>10 分钟前</span></div>
                 <i class="dot dot--err" style="margin-left:auto"></i>
@@ -2029,7 +2058,7 @@ ul{margin:0;padding:0;list-style:none}
         </section>
 
         <!-- ============================ 系统消息：详情 ============================ -->
-        <section class="screen" data-group="日常办公" data-module="即时通讯" data-title="消息详情" data-id="sysmsg-detail" data-nav="消息详情|back"
+        <section class="screen" data-group="日常办公" data-module="通知中心" data-title="消息详情" data-id="sysmsg-detail" data-nav="消息详情|back"
           data-note="详情保留事件原文 + 关联单据卡 + 一个处理入口；处理完回列表自动标已读。">
           <div class="body">
             <div style="background:#fff;padding:16px 16px 6px">
@@ -2057,9 +2086,9 @@ ul{margin:0;padding:0;list-style:none}
         <section class="screen" data-group="日常办公" data-module="即时通讯" data-title="通讯录 · 组织架构" data-id="m-contact" data-nav="通讯录"
           data-note="移动端通讯录第一层不是「全公司花名册」，而是「我常联系的人」+「我的部门」；全量搜索靠顶部输入框。">
           <div class="body">
-            <div class="searchbar searchbar--top">
+            <div class="searchbar searchbar--top searchbar--field" data-search=".cell">
               <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
-              搜索姓名、部门、工号
+              <input type="search" placeholder="搜索姓名、部门、工号" autocomplete="off" aria-label="搜索姓名、部门、工号">
             </div>
             <div class="card">
               <button class="cell"><span class="cell__i app__i--ok"><svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></svg></span>
@@ -3917,9 +3946,9 @@ ul{margin:0;padding:0;list-style:none}
         <section class="screen" data-group="人事管理" data-module="员工管理" data-title="员工 · 花名册检索" data-id="m-emp" data-nav="员工" data-tab="home"
           data-note="移动端花名册定位为「找人」而不是「管人」：搜索 + 部门筛选 + 卡片列表，批量导入、异动办理全部留在 PC。">
           <div class="body">
-            <div class="searchbar searchbar--top">
+            <div class="searchbar searchbar--top searchbar--field" data-search=".cell">
               <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
-              搜索姓名、工号、手机号
+              <input type="search" placeholder="搜索姓名、工号、手机号" autocomplete="off" aria-label="搜索姓名、工号、手机号">
             </div>
             <div class="chips">
               <span class="chip is-on">全部 1,286</span>
@@ -4274,9 +4303,9 @@ ul{margin:0;padding:0;list-style:none}
         <section class="screen" data-group="业务中心" data-module="客户管理" data-title="客户 · 我的客户" data-id="m-crm" data-nav="客户" data-tab="home"
           data-note="客户管理在移动端只做外勤视角：我今天要拜访谁、上次聊到哪、下次什么时候跟。客户分配与商机漏斗仍留 PC。">
           <div class="body">
-            <div class="searchbar searchbar--top">
+            <div class="searchbar searchbar--top searchbar--field" data-search=".cell">
               <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
-              搜索客户、联系人
+              <input type="search" placeholder="搜索客户、联系人" autocomplete="off" aria-label="搜索客户、联系人">
             </div>
             <div class="chips">
               <span class="chip is-on" data-filter="all">全部 4</span>
@@ -4526,31 +4555,31 @@ ul{margin:0;padding:0;list-style:none}
           data-note="计算器没有流程、没有待办，是纯工具。移动端不做 PC 的多字段表单，只保留两个高频试算：给客户报的算薪方案、给员工算的房贷。">
           <div class="body">
             <div style="padding:16px">
-              <div class="card" style="margin:0;overflow:hidden;cursor:pointer" data-go="m-calc-salary">
+              <div class="card" style="margin:0;overflow:hidden;cursor:pointer" data-go="calc-salary-in">
                 <div style="padding:16px 16px 14px;background:linear-gradient(135deg,#003eb3,#2f54eb);color:#fff">
                   <b style="font-size:15px">算薪试算</b>
                   <p style="margin-top:6px;font-size:12px;color:rgba(255,255,255,.78);line-height:1.6">输入城市、基数与薪资结构，测算个人到手与企业成本。</p>
                 </div>
                 <div style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between">
                   <span class="f12 muted">最近：杭州 · 15,400 基数</span>
-                  <span class="btn btn--ghost" data-go="m-calc-salary">开始试算</span>
+                  <span class="btn btn--ghost" data-go="calc-salary-in">开始试算</span>
                 </div>
               </div>
 
-              <div class="card" style="margin:12px 0 0;overflow:hidden;cursor:pointer" data-go="m-calc-loan">
+              <div class="card" style="margin:12px 0 0;overflow:hidden;cursor:pointer" data-go="calc-loan-in">
                 <div style="padding:16px 16px 14px;background:linear-gradient(135deg,#08979c,#13c2c2);color:#fff">
                   <b style="font-size:15px">房贷测算</b>
                   <p style="margin-top:6px;font-size:12px;color:rgba(255,255,255,.78);line-height:1.6">等额本息 / 等额本金，测算月供与总利息。</p>
                 </div>
                 <div style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between">
                   <span class="f12 muted">最近：300 万 · 30 年 · 3.1%</span>
-                  <span class="btn btn--ghost" data-go="m-calc-loan">开始测算</span>
+                  <span class="btn btn--ghost" data-go="calc-loan-in">开始测算</span>
                 </div>
               </div>
             </div>
 
-            <div class="sec-hd"><h2>测算记录</h2><a>清空</a></div>
-            <section class="card">
+            <div class="sec-hd"><h2>测算记录</h2><a data-go="calc-history">全部记录</a></div>
+            <section class="card" id="calcList">
               <button class="cell" data-go="m-calc-salary">
                 <div class="avatar avatar--sm" style="border-radius:9px;background:var(--palette-primary-1);color:var(--primary)">薪</div>
                 <div class="cell__t"><b style="font-weight:400">杭州 · P6 方案报价</b><span>企业成本 26,840 · 个人到手 18,642 · 11-22</span></div>
@@ -4566,34 +4595,412 @@ ul{margin:0;padding:0;list-style:none}
           </div>
         </section>
 
+        <!-- ============================ 测算记录：列表 ============================ -->
+        <section class="screen" data-group="工具与我的" data-module="智能计算器" data-title="测算记录 · 列表" data-id="calc-history" data-nav="测算记录|back" data-act="calc-manage" data-act-text="管理"
+          data-note="记录页才是「管理」该在的地方：入口页右上放页面级动作，列表页右上才是编辑态。默认不露任何删除按钮，进编辑态才出现多选与底部删除条，避免滚动误触。">
+          <div class="seg">
+            <button aria-selected="true" data-filter="all">全部<i>3</i></button>
+            <button data-filter="算薪">算薪<i>2</i></button>
+            <button data-filter="房贷">房贷<i>1</i></button>
+          </div>
+          <div class="body">
+            <section class="card" id="calcHistCard">
+              <div class="cell calc-row" data-calc-row data-cat="算薪" data-go="m-calc-salary">
+                <span class="calc-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+                <div class="avatar avatar--sm" style="border-radius:9px;background:var(--palette-primary-1);color:var(--primary)">薪</div>
+                <div class="cell__t"><b style="font-weight:400">杭州 · P6 方案报价</b><span>企业成本 26,840 · 个人到手 18,642 · 11-22</span></div>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+              </div>
+              <div class="cell calc-row" data-calc-row data-cat="房贷" data-go="m-calc-loan">
+                <span class="calc-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+                <div class="avatar avatar--sm" style="border-radius:9px;background:#e6fffb;color:#08979c">贷</div>
+                <div class="cell__t"><b style="font-weight:400">房贷 · 300 万 / 30 年</b><span>月供 12,810 · 总利息 161 万 · 11-20</span></div>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+              </div>
+              <div class="cell calc-row" data-calc-row data-cat="算薪" data-go="m-calc-salary">
+                <span class="calc-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+                <div class="avatar avatar--sm" style="border-radius:9px;background:var(--palette-primary-1);color:var(--primary)">薪</div>
+                <div class="cell__t"><b style="font-weight:400">上海 · P7 方案报价</b><span>企业成本 32,150 · 个人到手 21,980 · 11-18</span></div>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+              </div>
+            </section>
+
+            <div class="empty" data-calc-empty style="display:none">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
+              <span>还没有测算记录</span>
+              <button class="btn btn--ghost" data-go="m-calc" style="height:34px;padding:0 14px;color:var(--primary)">去试算</button>
+            </div>
+            <div class="gap16"></div>
+          </div>
+
+          <footer class="actbar" id="calcEditBar" style="display:none">
+            <button class="btn btn--default" data-calc-all>全选</button>
+            <button class="btn btn--primary" id="calcDelBtn" data-calc-del disabled style="background:var(--palette-error-6)">删除 0 项</button>
+          </footer>
+
+          <div class="mask" data-mask="calcDel"></div>
+          <div class="sheet" id="calcDel">
+            <div class="sheet__h"><b id="calcDelTitle">删除记录？</b>
+              <button data-close="calcDel" style="width:32px;height:32px;display:grid;place-items:center;color:var(--palette-neutral-6)">
+                <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div style="padding:2px 16px 12px;font-size:13px;line-height:1.75;color:var(--palette-neutral-7)" id="calcDelSub">删除后不可恢复。已「保存记录」或已分享给客户的那份不受影响。</div>
+            <div style="padding:4px 16px 16px;display:flex;gap:10px">
+              <button class="btn btn--default" style="flex:1" data-close="calcDel">取消</button>
+              <button class="btn btn--primary" style="flex:1;background:var(--palette-error-6)" data-calc-delok>删除</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ 算薪试算：参数 ============================ -->
+        <section class="screen" data-group="工具与我的" data-module="智能计算器" data-title="算薪试算 · 参数" data-id="calc-salary-in" data-nav="算薪试算|back"
+          data-note="先参数后结果：城市决定社保基数上下限，社保基数与月薪是两个字段（客户常填成同一个），绩效比例影响月度浮动部分。改完点「开始试算」才出结果。">
+          <div class="body">
+            <div class="tipbar tipbar--info">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-top:2px;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.01"/></svg>
+              <span id="csCityTip">已按杭州 2026 年社保口径预填，可直接改数字。</span>
+            </div>
+
+            <div class="form" style="margin-top:10px">
+              <button class="frow" data-sheet="citySheet">
+                <span class="frow__l"><i>*</i>参保城市</span>
+                <span class="frow__v"><span id="csCity">浙江省 · 杭州市</span></span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+
+            <button class="frow" data-cs-rate style="margin-top:8px;background:#fff;border-top:1px solid var(--divider);border-bottom:1px solid var(--divider)">
+              <span class="frow__l" style="width:auto;flex:none;color:var(--foreground);font-size:13.5px">缴费比例</span>
+              <span class="frow__v"><span id="csRateTag" style="font-size:12px;color:var(--muted-foreground)">已按城市默认</span></span>
+              <span id="csRateToggle" style="font-size:12px;color:var(--primary);flex:none">展开</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+
+            <div id="csRatePanel" style="display:none">
+              <div style="padding:10px 14px 5px;font-size:11.5px;color:var(--muted-foreground);background:#fff">个人缴纳</div>
+              <div class="csr-grid">
+                <div class="csr-cell"><i>养老保险</i><div><input class="cs-rate" data-r="p_pen" value="8" inputmode="decimal"><span>%</span></div></div>
+                <div class="csr-cell"><i>医疗保险</i><div><input class="cs-rate" data-r="p_med" value="2" inputmode="decimal"><span>%</span></div></div>
+                <div class="csr-cell"><i>失业保险</i><div><input class="cs-rate" data-r="p_unemp" value="0.5" inputmode="decimal"><span>%</span></div></div>
+                <div class="csr-cell"><i>住房公积金</i><div><input class="cs-rate" data-r="p_fund" value="12" inputmode="decimal"><span>%</span></div></div>
+              </div>
+              <div style="padding:10px 14px 5px;font-size:11.5px;color:var(--muted-foreground);background:#fff;border-top:8px solid var(--bg)">单位缴纳</div>
+              <div class="csr-grid">
+                <div class="csr-cell"><i>养老保险</i><div><input class="cs-rate" data-r="c_pen" value="14" inputmode="decimal"><span>%</span></div></div>
+                <div class="csr-cell"><i>医疗保险（含生育）</i><div><input class="cs-rate" data-r="c_med" value="9.5" inputmode="decimal"><span>%</span></div></div>
+                <div class="csr-cell"><i>失业保险</i><div><input class="cs-rate" data-r="c_unemp" value="0.5" inputmode="decimal"><span>%</span></div></div>
+                <div class="csr-cell"><i>工伤保险</i><div><input class="cs-rate" data-r="c_inj" value="0.4" inputmode="decimal"><span>%</span></div></div>
+                <div class="csr-cell" style="grid-column:span 2"><i>住房公积金</i><div><input class="cs-rate" data-r="c_fund" value="12" inputmode="decimal"><span>%</span></div></div>
+              </div>
+              <div style="padding:10px 14px 14px;background:#fff;text-align:right">
+                <button data-cs-reset style="font-size:12px;color:var(--primary);display:inline-flex;align-items:center;gap:4px">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>恢复城市默认
+                </button>
+              </div>
+            </div>
+
+            <div class="form" style="margin-top:8px">
+              <div class="frow">
+                <span class="frow__l"><i>*</i>应发工资</span>
+                <span class="frow__v"><input id="csPay" value="22380" inputmode="decimal" style="flex:1;min-width:0;height:34px;border:1px solid var(--border);border-radius:var(--radius);padding:0 10px;font-size:14px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)"></span>
+                <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">元/月</em>
+              </div>
+              <div class="frow">
+                <span class="frow__l"><i>*</i>社保基数</span>
+                <span class="frow__v"><input id="csBaseSoc" value="15400" inputmode="decimal" style="flex:1;min-width:0;height:34px;border:1px solid var(--border);border-radius:var(--radius);padding:0 10px;font-size:14px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)"></span>
+                <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">元/月</em>
+              </div>
+              <div class="frow">
+                <span class="frow__l"><i>*</i>公积金基数</span>
+                <span class="frow__v"><input id="csBaseFund" value="15400" inputmode="decimal" style="flex:1;min-width:0;height:34px;border:1px solid var(--border);border-radius:var(--radius);padding:0 10px;font-size:14px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)"></span>
+                <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">元/月</em>
+              </div>
+              <button class="frow" data-sheet="monthSheet">
+                <span class="frow__l">计薪月份</span>
+                <span class="frow__v"><span id="csMonth">2026 年 11 月</span></span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+              <div class="frow">
+                <span class="frow__l">专项附加扣除</span>
+                <span class="frow__v"><input id="csExtra" value="0" inputmode="decimal" style="flex:1;min-width:0;height:34px;border:1px solid var(--border);border-radius:var(--radius);padding:0 10px;font-size:14px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)"></span>
+                <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">元/月</em>
+              </div>
+            </div>
+            <div id="csWarn" style="display:none;padding:6px 14px 2px;font-size:11.5px;color:var(--palette-error-6);background:#fff"></div>
+
+            <div class="pqhint" id="csHint">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-top:2px;flex:none"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>
+              <span id="csHintTxt">按当前参数估算：企业成本 ¥ 27,986，个人到手 ¥ 17,542。</span>
+            </div>
+            <div class="gap16"></div>
+          </div>
+          <footer class="actbar">
+            <button class="btn btn--default" data-go="m-calc">取消</button>
+            <button class="btn btn--primary" id="csGo" data-cs-go>开始试算</button>
+          </footer>
+
+          <div class="mask" data-mask="citySheet"></div>
+          <div class="sheet" id="citySheet">
+            <div class="sheet__h"><b>选择参保城市</b>
+              <button data-close="citySheet" style="width:32px;height:32px;display:grid;place-items:center;color:var(--palette-neutral-6)">
+                <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="picker" style="height:290px">
+              <div class="picker__l" id="provList"></div>
+              <div class="picker__r" id="cityList"></div>
+            </div>
+            <div style="height:10px"></div>
+          </div>
+
+          <div class="mask" data-mask="monthSheet"></div>
+          <div class="sheet" id="monthSheet">
+            <div class="sheet__h"><b>选择计薪月份</b>
+              <button data-close="monthSheet" style="width:32px;height:32px;display:grid;place-items:center;color:var(--palette-neutral-6)">
+                <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="picker" style="height:250px">
+              <div class="picker__l" id="yearList"></div>
+              <div class="picker__r" id="monthList"></div>
+            </div>
+            <div style="height:10px"></div>
+          </div>
+        </section>
+
+        <!-- ============================ 房贷测算：参数 ============================ -->
+        <section class="screen" data-group="工具与我的" data-module="智能计算器" data-title="房贷测算 · 参数" data-id="calc-loan-in" data-nav="房贷测算|back"
+          data-note="对齐 PC 购房贷款测算：房屋总价×首付比例得出贷款需求；借款人缴存信息试算可贷额度（余额倍数 / 缴存能力 / 房价比例 / 城市上限，四值取低）；再按纯公积金·组合贷·纯商业拆分摊还。">
+          <div class="body">
+            <div class="tipbar tipbar--info">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-top:2px;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.01"/></svg>
+              <span id="lnCityTip">已按杭州市公积金政策预填，可直接改数字。</span>
+            </div>
+
+            <div class="form" style="margin-top:10px">
+              <button class="frow" data-sheet="loanCitySheet">
+                <span class="frow__l"><i>*</i>参保城市</span>
+                <span class="frow__v"><span id="lnCity">浙江省 · 杭州市</span></span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+
+            <div class="sec-hd"><h2>① 房屋</h2><em id="lnPolicyHint">首付不低于 20%</em></div>
+            <div class="form">
+              <div class="frow">
+                <span class="frow__l"><i>*</i>房屋总价</span>
+                <span class="frow__v"><input id="lnPrice" value="400" inputmode="decimal" style="flex:1;min-width:0;height:34px;border:1px solid var(--border);border-radius:var(--radius);padding:0 10px;font-size:14px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)"></span>
+                <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">万元</em>
+              </div>
+              <div class="frow">
+                <span class="frow__l">首付比例</span>
+                <span class="frow__v" style="justify-content:flex-end;gap:8px">
+                  <span class="chips" id="lnDownChips" style="padding:0;gap:5px;flex-wrap:nowrap">
+                    <span class="chip is-on" data-down="20">20%</span>
+                    <span class="chip" data-down="30">30%</span>
+                    <span class="chip" data-down="40">40%</span>
+                  </span>
+                  <input id="lnDownPct" value="20" inputmode="decimal" style="width:44px;flex:none;height:30px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:0 6px;font-size:13px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)">
+                  <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">%</em>
+                </span>
+              </div>
+              <div class="frow">
+                <span class="frow__l">首付金额</span>
+                <span class="frow__v" style="justify-content:flex-end"><b id="lnDownAmt" style="font-weight:500">80.00 万</b></span>
+              </div>
+              <div class="frow">
+                <span class="frow__l">贷款金额</span>
+                <span class="frow__v" style="justify-content:flex-end"><b id="lnNeedAmt" style="font-weight:500;color:var(--primary)">320.00 万</b></span>
+              </div>
+              <div class="frow">
+                <span class="frow__l">房屋套数</span>
+                <span class="frow__v" style="justify-content:flex-end">
+                  <span class="chips" id="lnNoChips" style="padding:0;gap:6px;flex-wrap:nowrap">
+                    <span class="chip is-on" data-no="first">首套</span>
+                    <span class="chip" data-no="second">二套</span>
+                  </span>
+                </span>
+              </div>
+              <div class="frow">
+                <span class="frow__l">房屋类型</span>
+                <span class="frow__v" style="justify-content:flex-end">
+                  <span class="chips" id="lnTypeChips" style="padding:0;gap:6px;flex-wrap:nowrap">
+                    <span class="chip is-on" data-htype="new">新房</span>
+                    <span class="chip" data-htype="resale">二手房</span>
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            <div class="sec-hd"><h2>② 借款人</h2><em>决定可贷额度</em></div>
+            <div class="form form--wide-label">
+              <div class="frow">
+                <span class="frow__l">借款人</span>
+                <span class="frow__v" style="justify-content:flex-end">
+                  <span class="chips" id="lnBorrowChips" style="padding:0;gap:6px;flex-wrap:nowrap">
+                    <span class="chip is-on" data-borrower="single">单人</span>
+                    <span class="chip" data-borrower="couple">夫妻双方</span>
+                  </span>
+                </span>
+              </div>
+              <div class="frow">
+                <span class="frow__l" id="lnLblBal">账户余额</span>
+                <span class="frow__v"><input id="lnBal" value="80000" inputmode="decimal" style="flex:1;min-width:0;height:34px;border:1px solid var(--border);border-radius:var(--radius);padding:0 10px;font-size:14px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)"></span>
+                <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">元</em>
+              </div>
+              <div class="frow">
+                <span class="frow__l" id="lnLblMon">月缴存额</span>
+                <span class="frow__v"><input id="lnMonthly" value="2400" inputmode="decimal" style="flex:1;min-width:0;height:34px;border:1px solid var(--border);border-radius:var(--radius);padding:0 10px;font-size:14px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)"></span>
+                <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">元</em>
+              </div>
+              <div class="frow">
+                <span class="frow__l" id="lnLblYears">缴存年限</span>
+                <span class="frow__v"><input id="lnYearsPaid" value="5" inputmode="decimal" style="flex:1;min-width:0;height:34px;border:1px solid var(--border);border-radius:var(--radius);padding:0 10px;font-size:14px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)"></span>
+                <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">年</em>
+              </div>
+              <div id="lnCoRows" style="display:none">
+                <div class="frow">
+                  <span class="frow__l">配偶账户余额</span>
+                  <span class="frow__v"><input id="lnCoBal" value="60000" inputmode="decimal" style="flex:1;min-width:0;height:34px;border:1px solid var(--border);border-radius:var(--radius);padding:0 10px;font-size:14px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)"></span>
+                  <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">元</em>
+                </div>
+                <div class="frow">
+                  <span class="frow__l">配偶月缴存</span>
+                  <span class="frow__v"><input id="lnCoMonthly" value="1800" inputmode="decimal" style="flex:1;min-width:0;height:34px;border:1px solid var(--border);border-radius:var(--radius);padding:0 10px;font-size:14px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)"></span>
+                  <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">元</em>
+                </div>
+                <div class="frow">
+                  <span class="frow__l">配偶缴存年限</span>
+                  <span class="frow__v"><input id="lnCoYears" value="3" inputmode="decimal" style="flex:1;min-width:0;height:34px;border:1px solid var(--border);border-radius:var(--radius);padding:0 10px;font-size:14px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)"></span>
+                  <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">年</em>
+                </div>
+              </div>
+            </div>
+            <div class="pqhint" id="lnCapBox">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-top:2px;flex:none"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>
+              <span id="lnCapTxt">可贷额度 —</span>
+            </div>
+            <div id="lnCapDetail" style="padding:0 16px 6px;font-size:11px;color:var(--muted-foreground);line-height:1.65;background:var(--bg)"></div>
+
+            <div class="sec-hd"><h2>③ 贷款方案</h2><em>公积金与商贷同期限</em></div>
+            <div class="form">
+              <div class="frow">
+                <span class="frow__l">贷款类型</span>
+                <span class="frow__v" style="justify-content:flex-end">
+                  <span class="chips" id="lnKindChips" style="padding:0;gap:6px;flex-wrap:nowrap">
+                    <span class="chip" data-kind="hf">纯公积金</span>
+                    <span class="chip is-on" data-kind="combo">组合贷</span>
+                    <span class="chip" data-kind="cm">纯商业</span>
+                  </span>
+                </span>
+              </div>
+              <div class="frow" id="lnHfRow">
+                <span class="frow__l">公积金贷款额</span>
+                <span class="frow__v"><input id="lnHfAmt" value="500000" inputmode="decimal" style="flex:1;min-width:0;height:34px;border:1px solid var(--border);border-radius:var(--radius);padding:0 10px;font-size:14px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)"></span>
+                <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">元</em>
+              </div>
+              <div class="frow">
+                <span class="frow__l">商业贷款额</span>
+                <span class="frow__v" style="justify-content:flex-end"><b id="lnCmAmt" style="font-weight:500">270.00 万</b></span>
+              </div>
+              <div class="frow">
+                <span class="frow__l">贷款年限</span>
+                <span class="frow__v" style="justify-content:flex-end;gap:8px">
+                  <span class="chips" id="lnYearChips" style="padding:0;gap:5px;flex-wrap:nowrap">
+                    <span class="chip" data-ln-year="5">5</span>
+                    <span class="chip" data-ln-year="10">10</span>
+                    <span class="chip" data-ln-year="20">20</span>
+                    <span class="chip is-on" data-ln-year="30">30</span>
+                  </span>
+                  <input id="lnYear" value="30" inputmode="decimal" style="width:44px;flex:none;height:30px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:0 6px;font-size:13px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)">
+                  <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">年</em>
+                </span>
+              </div>
+              <div class="frow">
+                <span class="frow__l">还款方式</span>
+                <span class="frow__v" style="justify-content:flex-end">
+                  <span class="chips" id="lnRepayChips" style="padding:0;gap:6px;flex-wrap:nowrap">
+                    <span class="chip is-on" data-repay="bx">等额本息</span>
+                    <span class="chip" data-repay="bj">等额本金</span>
+                  </span>
+                </span>
+              </div>
+              <div class="frow" id="lnHfRateRow">
+                <span class="frow__l">公积金利率</span>
+                <span class="frow__v" style="justify-content:flex-end"><span id="lnHfRate" style="font-size:12.5px;color:var(--muted-foreground)">2.600%（首套 · 5 年以上）</span></span>
+              </div>
+              <div class="frow" id="lnCmRateRow">
+                <span class="frow__l">商贷利率</span>
+                <span class="frow__v"><input id="lnCmRate" value="3.10" inputmode="decimal" style="flex:1;min-width:0;height:34px;border:1px solid var(--border);border-radius:var(--radius);padding:0 10px;font-size:14px;font-family:inherit;outline:none;text-align:right;background:var(--palette-neutral-1);color:var(--foreground)"></span>
+                <em style="font-style:normal;font-size:12px;color:var(--muted-foreground);flex:none">%</em>
+              </div>
+            </div>
+            <div id="lnWarn" style="display:none;padding:6px 14px 2px;font-size:11.5px;color:var(--palette-error-6);background:#fff"></div>
+
+            <div class="pqhint" id="clHint">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-top:2px;flex:none"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>
+              <span id="lnHintTxt">—</span>
+            </div>
+            <div class="gap16"></div>
+          </div>
+          <footer class="actbar">
+            <button class="btn btn--default" data-go="m-calc">取消</button>
+            <button class="btn btn--primary" data-ln-go>查看测算结果</button>
+          </footer>
+
+          <div class="mask" data-mask="loanCitySheet"></div>
+          <div class="sheet" id="loanCitySheet">
+            <div class="sheet__h"><b>选择城市</b>
+              <button data-close="loanCitySheet" style="width:32px;height:32px;display:grid;place-items:center;color:var(--palette-neutral-6)">
+                <svg class="ic ic--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="picker" style="height:290px">
+              <div class="picker__l" id="lnProvList"></div>
+              <div class="picker__r" id="lnCityList"></div>
+            </div>
+            <div style="height:10px"></div>
+          </div>
+        </section>
+
         <!-- ============================ 算薪结果 ============================ -->
         <section class="screen" data-group="工具与我的" data-module="智能计算器" data-title="算薪试算 · 结果" data-id="m-calc-salary" data-nav="算薪试算结果|back"
           data-note="结果页先给结论（企业成本、个人到手），再给明细；分享给客户时只发结论卡片，不发明细，避免薪资结构外泄。">
           <div class="body">
             <div style="background:#fff;padding:16px;text-align:center">
               <div class="f12 muted">月度企业成本</div>
-              <div class="money" style="margin-top:6px">¥ 26,840</div>
+              <div class="money" style="margin-top:6px" id="rsCost">¥ 27,986</div>
               <div style="display:flex;justify-content:center;gap:26px;margin-top:14px">
-                <div><div class="f12 muted">个人到手</div><b class="mono" style="font-size:13px">¥ 18,642</b></div>
-                <div><div class="f12 muted">个人社保个税</div><b class="mono" style="font-size:13px">¥ 3,738</b></div>
-                <div><div class="f12 muted">企业社保</div><b class="mono" style="font-size:13px">¥ 4,460</b></div>
+                <div><div class="f12 muted">个人到手</div><b class="mono" style="font-size:13px" id="rsNet">¥ 17,542</b></div>
+                <div><div class="f12 muted">个人社保公积金</div><b class="mono" style="font-size:13px" id="rsDeduct">¥ 4,838</b></div>
+                <div><div class="f12 muted">企业社保公积金</div><b class="mono" style="font-size:13px" id="rsComp">¥ 5,606</b></div>
               </div>
             </div>
 
-            <div class="sec-hd"><h2>测算参数</h2><a>修改</a></div>
+            <div class="sec-hd"><h2>测算参数</h2><a data-go="calc-salary-in">修改</a></div>
             <section class="card">
-              <div class="payline"><span>城市 / 社保基数</span><span>杭州 · 15,400</span></div>
-              <div class="payline"><span>月薪 / 绩效比例</span><span>22,380 · 20%</span></div>
-              <div class="payline"><span>公积金比例</span><span>12%（双边）</span></div>
-              <div class="payline"><span>个税口径</span><span>按年累计预扣</span></div>
+              <div class="payline"><span>参保城市</span><span id="rsP1">浙江省 · 杭州市</span></div>
+              <div class="payline"><span>计薪月份</span><span id="rsP2">2026 年 11 月</span></div>
+              <div class="payline"><span>应发工资</span><span id="rsP3">22,380.00</span></div>
+              <div class="payline"><span>社保 / 公积金基数</span><span id="rsP4">15,400 / 15,400</span></div>
+              <div class="payline"><span>公积金（个人 / 单位）</span><span id="rsP5">12% / 12%</span></div>
+              <div class="payline"><span>专项附加扣除</span><span id="rsP6">0 元/月</span></div>
             </section>
 
             <div class="sec-hd"><h2>成本构成</h2></div>
             <section class="card">
-              <div class="payline"><span>应发工资</span><span>22,380.00</span></div>
-              <div class="payline"><span>企业社保（养老 16% 等）</span><span>2,618.00</span></div>
-              <div class="payline"><span>企业公积金（12%）</span><span>1,848.00</span></div>
-              <div class="payline payline--total"><span>月度合计</span><span>26,846.00</span></div>
+              <div class="payline"><span>应发工资</span><span id="rsC1">22,380.00</span></div>
+              <div class="payline"><span>企业社保</span><span id="rsC2">3,758.00</span></div>
+              <div class="payline"><span>企业公积金</span><span id="rsC3">1,848.00</span></div>
+              <div class="payline payline--total"><span>月度合计</span><span id="rsC4">27,986.00</span></div>
+            </section>
+
+            <div class="sec-hd"><h2>个人扣缴</h2><em>从应发工资中扣除</em></div>
+            <section class="card">
+              <div class="payline"><span>个人社保</span><span id="rsD1">1,617.00</span></div>
+              <div class="payline"><span>个人公积金</span><span id="rsD2">1,848.00</span></div>
+              <div class="payline"><span>个人所得税</span><span id="rsD3">1,373.00</span></div>
             </section>
 
             <div class="tipbar tipbar--info">
@@ -4608,59 +5015,56 @@ ul{margin:0;padding:0;list-style:none}
           </footer>
         </section>
 
-        <!-- ============================ 房贷测算结果 ============================ -->
+        <!-- ============================ 房贷测算：结果 ============================ -->
         <section class="screen" data-group="工具与我的" data-module="智能计算器" data-title="房贷测算 · 结果" data-id="m-calc-loan" data-nav="房贷测算结果|back"
-          data-note="房贷结果先给月供这一个数，再给「本金 / 利息」拆分——贷款人真正关心的是前期利息占比。等额本息与等额本金用分段切换，不并排堆两张表。">
+          data-note="结果先给月供这一个数，再给贷款拆分、还款总额与利息；下方给首期构成与前几期明细，可展开全部期数。公积金与商贷分项摊还后相加。">
           <div class="body">
             <div style="background:#fff;padding:18px 16px 16px;text-align:center">
-              <div class="f12 muted">每月月供 · 等额本息</div>
-              <div class="money" style="margin-top:6px">¥ 12,810</div>
-              <div style="display:flex;justify-content:center;gap:26px;margin-top:14px">
-                <div><div class="f12 muted">贷款总额</div><b class="mono" style="font-size:13px">300 万</b></div>
-                <div><div class="f12 muted">总利息</div><b class="mono" style="font-size:13px">161.16 万</b></div>
-                <div><div class="f12 muted">还款总额</div><b class="mono" style="font-size:13px">461.16 万</b></div>
+              <div class="f12 muted" id="lnMode">月供合计 · 等额本息</div>
+              <div class="money" style="margin-top:6px" id="lnPay">¥ —</div>
+              <div class="f12 muted" id="lnPayFoot" style="margin-top:7px">—</div>
+              <div style="display:flex;justify-content:center;gap:22px;margin-top:14px">
+                <div><div class="f12 muted">贷款金额</div><b class="mono" style="font-size:13px" id="lnAmt">—</b></div>
+                <div><div class="f12 muted">还款总额</div><b class="mono" style="font-size:13px" id="lnTotal">—</b></div>
+                <div><div class="f12 muted">利息合计</div><b class="mono" style="font-size:13px" id="lnInt">—</b></div>
               </div>
             </div>
 
-            <div style="display:flex;gap:8px;padding:12px 16px 0">
-              <span class="chip is-on" style="flex:1;justify-content:center">等额本息</span>
-              <span class="chip" style="flex:1;justify-content:center">等额本金</span>
+            <div class="tipbar" id="lnGapBox" style="display:none;background:var(--palette-warning-1);color:var(--palette-warning-8)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-top:2px;flex:none"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>
+              <span id="lnGapTxt">—</span>
             </div>
 
-            <div class="sec-hd"><h2>测算参数</h2><a>修改</a></div>
-            <section class="card">
-              <div class="payline"><span>贷款金额</span><span>3,000,000.00</span></div>
-              <div class="payline"><span>年利率（LPR - 20BP）</span><span>3.10%</span></div>
-              <div class="payline"><span>贷款期限</span><span>30 年 / 360 期</span></div>
-              <div class="payline"><span>还款方式</span><span>等额本息</span></div>
-            </section>
+            <div class="sec-hd"><h2>方案参数</h2><a data-go="calc-loan-in">修改</a></div>
+            <section class="card" id="lnParams"></section>
 
-            <div class="sec-hd"><h2>首期月供构成</h2><em>本金占比 60.5%</em></div>
+            <div class="sec-hd"><h2>首期月供构成</h2><em id="lnRatio">—</em></div>
             <section class="card">
-              <div style="padding:14px 14px 6px">
+              <div style="padding:14px 14px 8px">
                 <div style="display:flex;height:8px;border-radius:4px;overflow:hidden">
-                  <div style="width:60.5%;background:var(--primary)"></div>
-                  <div style="width:39.5%;background:var(--palette-primary-2)"></div>
+                  <div id="lnBarP" style="width:50%;background:var(--primary)"></div>
+                  <div id="lnBarI" style="width:50%;background:var(--palette-primary-2)"></div>
                 </div>
                 <div style="display:flex;justify-content:space-between;margin-top:9px;font-size:12px">
-                  <span style="color:var(--primary)">本金 7,750.00</span>
-                  <span class="muted">利息 5,060.00</span>
+                  <span style="color:var(--primary)" id="lnPrin">本金 —</span>
+                  <span class="muted" id="lnInt1">利息 —</span>
                 </div>
               </div>
-              <div class="payline"><span>第 1 期</span><span>12,810.00</span></div>
-              <div class="payline"><span>第 2 期</span><span>12,810.00</span></div>
-              <div class="payline"><span>第 3 期</span><span>12,810.00</span></div>
+              <div id="lnRows"></div>
             </section>
+            <div style="padding:2px 16px 0">
+              <button class="btn btn--ghost" data-ln-more style="width:100%;height:38px;color:var(--primary);font-weight:500">展开全部期数</button>
+            </div>
 
             <div class="tipbar tipbar--info">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-top:2px;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.01"/></svg>
-              <span>利率按当前 LPR 测算，实际以放款日银行执行为准；提前还款会改变总利息。</span>
+              <span>按月计息、每月还款一次；等额本息月供固定，等额本金每期本金固定、月供逐月递减。利率以放款日银行与公积金中心实际执行为准，不含担保费、评估费与提前还款违约金。</span>
             </div>
             <div class="gap16"></div>
           </div>
           <footer class="actbar">
-            <button class="btn btn--default">存为方案</button>
-            <button class="btn btn--primary">分享给客户</button>
+            <button class="btn btn--default" data-tip="原型示意：已存为方案">存为方案</button>
+            <button class="btn btn--primary" data-tip="原型示意：已生成分享卡片">分享给客户</button>
           </footer>
         </section>
 
@@ -5014,7 +5418,9 @@ ul{margin:0;padding:0;list-style:none}
         + '<h1>' + parts[0] + '</h1>'
         + (s.dataset.write
             ? '<button class="navbar__write" data-go="' + s.dataset.write + '">' + (s.dataset.writeText || '新建') + '</button>'
-            : '<button class="navbar__act">' + ICON.more + '</button>');
+            : s.dataset.act
+              ? '<button class="navbar__write" data-nav-act="' + s.dataset.act + '">' + (s.dataset.actText || '管理') + '</button>'
+              : '<button class="navbar__act">' + ICON.more + '</button>');
       if (light) s.firstElementChild.after(nv); else sb.after(nv);
     }
 
@@ -5265,6 +5671,53 @@ ul{margin:0;padding:0;list-style:none}
     var scr = t.closest('.screen');
     if (!scr) return;
 
+    // ===== 房贷测算：交互 =====
+    var lcProvEl = t.closest('[data-lnprov]');
+    if (lcProvEl) { lnPickProv(lcProvEl.getAttribute('data-lnprov')); return; }
+    var lcCityEl = t.closest('[data-lncity]');
+    if (lcCityEl) { lnPickCity(lcCityEl.getAttribute('data-lncity')); return; }
+    var lnChipEl = t.closest('[data-down],[data-no],[data-htype],[data-borrower],[data-kind],[data-repay],[data-ln-year]');
+    if (lnChipEl) { lnChipClick(lnChipEl); return; }
+    if (t.closest('[data-ln-more]')) { lnShowAll = !lnShowAll; lnRender(); return; }
+    if (t.closest('[data-ln-go]')) {
+      var lnH = lnCalc();
+      if (!(lnH.d.price > 0)) { tip('请填写房屋总价'); return; }
+      lnShowAll = false;
+      lnRender();
+      jumpId('m-calc-loan');
+      return;
+    }
+
+    // ===== 算薪试算：交互 =====
+    var provEl = t.closest('[data-prov]');
+    if (provEl) { csPickProv(provEl.dataset.prov); return; }
+    var csCityEl = t.closest('[data-city]');
+    if (csCityEl) { csPickCity(csCityEl.dataset.city); return; }
+    var yearEl = t.closest('[data-year]');
+    if (yearEl) { calcYear = +yearEl.dataset.year; csRenderMonth(); csSyncMonth(); return; }
+    var monthEl = t.closest('[data-month]');
+    if (monthEl) { calcMonth = +monthEl.dataset.month; csRenderMonth(); csSyncMonth(); closeSheet('monthSheet'); return; }
+    if (t.closest('[data-cs-rate]')) { csToggleRate(); return; }
+    if (t.closest('[data-cs-reset]')) { csResetRates(); return; }
+    if (t.closest('[data-cs-go]')) {
+      var csH = csCalc();
+      if (!(csH.pay > 0)) { tip('请先填写应发工资'); return; }
+      csRenderResult();
+      jumpId('m-calc-salary');
+      return;
+    }
+
+    // ===== 测算记录：编辑态 =====
+    var navActEl = t.closest('[data-nav-act]');
+    if (navActEl) { calcToggleEdit(navActEl); return; }
+    if (scr.dataset.id === 'calc-history' && scr.classList.contains('is-editing')) {
+      var ceRow = t.closest('[data-calc-row]');
+      if (ceRow) { ceRow.classList.toggle('is-sel'); calcSyncDel(); return; }
+    }
+    if (t.closest('[data-calc-all]')) { calcSelectAll(); return; }
+    if (t.closest('[data-calc-del]')) { calcOpenDel(); return; }
+    if (t.closest('[data-calc-delok]')) { calcDoDel(); return; }
+
     // ===== 我的工作 · 工作台 =====
     var wDoneBtn = t.closest('[data-wdone]');
     if (wDoneBtn) { wkToggle(wDoneBtn.closest('.wrow')); return; }
@@ -5282,6 +5735,12 @@ ul{margin:0;padding:0;list-style:none}
     }
     var wSeg = t.closest('#wkSeg button');
     if (wSeg) { wkSegTo(wSeg.dataset.wtype); return; }
+
+    // ===== 智能计算器 =====
+    if (t.closest('[data-calc-clear]')) {
+      tip('清空入口已移至「测算记录」页的管理态');
+      return;
+    }
 
     // ===== 公告 =====
     var ntEl = t.closest('[data-notice]');
@@ -5483,7 +5942,13 @@ ul{margin:0;padding:0;list-style:none}
       return;
     }
 
-    if (t.closest('.btn, .frow, .seg button, .chip, .check, .actbar__more, .iconbtn, .navbar__act, .upbox, .chatbar__b, .chatbar__in, .mnav')) {
+    var fr0 = t.closest('.frow');
+    if (fr0) {
+      var frInp = fr0.querySelector('input, textarea, select');
+      if (frInp) { frInp.focus(); return; }
+    }
+
+    if (!t.closest('input, textarea, select') && t.closest('.btn, .frow, .seg button, .chip, .check, .actbar__more, .iconbtn, .navbar__act, .upbox, .chatbar__b, .chatbar__in, .mnav')) {
       tip('原型示意：此操作未接入');
     }
   });
@@ -5645,6 +6110,7 @@ ul{margin:0;padding:0;list-style:none}
   function wkOpen(el){
     if (!el) return;
     wkCur = el;
+    clearEmpty('m-work-detail');
     wkRenderDetail(el);
     jumpId('m-work-detail');
   }
@@ -5761,6 +6227,7 @@ ul{margin:0;padding:0;list-style:none}
 
   function openNotice(d, el){
     curNoticeEl = el || null;
+    clearEmpty('notice-detail');
     var a = (d.notice || '').split('||');
     var title = a[0] || '公告', meta = a[1] || '', type = a[2] || '通知';
     var pin = a[3] === '1', lead = a[4] || '';
@@ -6055,6 +6522,7 @@ ul{margin:0;padding:0;list-style:none}
     });
   }
   function openTask(d){
+    clearEmpty('task-detail');
     var set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
     var ST = { '待执行': 'tag--warning', '进行中': 'tag--primary', '已完成': 'tag--success', '待确认': 'tag--warning', '已退回': 'tag--error', '逾期': 'tag--error' };
     set('tkNo', d.no || '—');
@@ -6095,6 +6563,7 @@ ul{margin:0;padding:0;list-style:none}
   }
 
   function openMsg(d){
+    clearEmpty('sysmsg-detail');
     var set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
     set('smTtl', d.ttl || '消息');
     set('smType', d.type || '通知');
@@ -6114,6 +6583,7 @@ ul{margin:0;padding:0;list-style:none}
   }
 
   function openRep(d){
+    clearEmpty('report-detail');
     var isRecv = d.src === '收到';
     document.getElementById('repAv').textContent = (d.from || '—').slice(0, 1);
     document.getElementById('repFrom').textContent = d.from || '—';
@@ -6202,6 +6672,7 @@ ul{margin:0;padding:0;list-style:none}
   }
 
   function openDoc(d){
+    clearEmpty('m-doc');
     var st = d.st || 'done';
     var META = {
       done:   ['已同意', 'tag--success'],
@@ -6219,16 +6690,42 @@ ul{margin:0;padding:0;list-style:none}
     document.getElementById('docAv').textContent = (d.who || '—').slice(0, 1);
     document.getElementById('docWho').textContent = d.who || '—';
     document.getElementById('docDept').textContent = d.dept || '';
-    document.getElementById('docAmt').textContent = d.amt || '—';
-    document.getElementById('docWhy').textContent = d.why || '—';
-    document.getElementById('docT').textContent = d.t || '—';
+    var fEl = document.getElementById('docFields');
+    if (fEl) {
+      var rows = '';
+      if (d.f) {
+        rows = d.f.split('@@').map(function(x){
+          var p = x.split('|');
+          return '<div class="field"><dt>' + p[0] + '</dt><dd>' + (p[1] || '—') + '</dd></div>';
+        }).join('');
+      } else {
+        rows = '<div class="field"><dt>金额 / 内容</dt><dd>' + (d.amt || '—') + '</dd></div>'
+          + '<div class="field"><dt>事由</dt><dd>' + (d.why || '—') + '</dd></div>'
+          + '<div class="field"><dt>提交时间</dt><dd>' + (d.t || '—') + '</dd></div>';
+      }
+      rows += '<div class="field"><dt>附件</dt><dd><span class="file">' + (d.file || '凭证.pdf') + '</span></dd></div>';
+      fEl.innerHTML = rows;
+    }
 
     var sc = document.getElementById('docSayCard');
     if (st === 'cc' || st === 'todo') { sc.style.display = 'none'; }
     else {
       sc.style.display = '';
+      sc.style.background = st === 'reject' ? 'var(--palette-error-1)' : '';
       document.getElementById('docSayTitle').textContent = st === 'reject' ? '驳回理由' : (st === 'mine' ? '当前进度' : '我的处理');
       document.getElementById('docSay').textContent = d.say || '—';
+    }
+
+    var ccCard = document.getElementById('docCcCard');
+    if (ccCard) ccCard.style.display = st === 'todo' ? '' : 'none';
+    var impact = document.getElementById('docImpact');
+    if (impact) {
+      var itxt = '';
+      if (st === 'todo') itxt = d.impact || '同意后将扣减申请人年假余额，并同步至对应考勤与台账。';
+      else if (st === 'mine') itxt = d.impact || '撤回后本次审批作废，需要重新发起并再次流转。';
+      impact.style.display = itxt ? '' : 'none';
+      var itEl = document.getElementById('docImpactTxt');
+      if (itEl) itEl.textContent = itxt;
     }
 
     var who = d.who || '申请人';
@@ -6253,10 +6750,842 @@ ul{margin:0;padding:0;list-style:none}
     }).join('');
 
     var act = document.getElementById('docAct');
-    if (st === 'todo') act.innerHTML = '<button class="btn btn--default" data-tip="已退回（原型示意）">驳回</button><button class="btn btn--primary" data-tip="已同意（原型示意）">同意</button>';
+    if (st === 'todo') act.innerHTML = '<button class="btn btn--default" data-tip="已退回（原型示意）">驳回</button><button class="btn btn--primary" data-tip="已同意，已流转至下一节点（原型示意）">同意</button>';
     else if (st === 'cc') act.innerHTML = '<button class="btn btn--primary">确认已读</button>';
     else if (st === 'mine') act.innerHTML = '<button class="btn btn--default">撤回</button><button class="btn btn--primary">催办</button>';
+    else if (st === 'reject') act.innerHTML = '<button class="btn btn--default">转发</button><button class="btn btn--primary">重新发起</button>';
     else act.innerHTML = '<button class="btn btn--default">转发</button>';
+  }
+
+  /* ==================== 手机模式 ==================== */
+  (function initMobileMode(){
+    var isM = window.matchMedia('(max-width: 820px)').matches || /[?&]m=1\b/.test(location.search);
+    if (!isM) return;
+    document.documentElement.classList.add('m-mode');
+
+    var tree = document.querySelector('.tree');
+    if (!tree) return;
+
+    var mask = document.createElement('div');
+    mask.className = 'mnav-mask';
+    var btn = document.createElement('button');
+    btn.className = 'mnav-btn';
+    btn.setAttribute('aria-label', '页面目录');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';
+    document.body.appendChild(mask);
+    document.body.appendChild(btn);
+
+    function closeDrawer(){ tree.classList.remove('is-open'); mask.classList.remove('is-on'); }
+
+    btn.addEventListener('click', function(){
+      if (tree.classList.contains('is-open')) closeDrawer();
+      else { tree.classList.add('is-open'); mask.classList.add('is-on'); }
+    });
+    mask.addEventListener('click', closeDrawer);
+    tree.addEventListener('click', function(e){
+      if (e.target.closest('.tlink')) setTimeout(closeDrawer, 90);
+    });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDrawer(); });
+  })();
+
+  /* ==================== 详情屏空模板 ==================== */
+  var EMPTY_DETAIL = {
+    'm-doc': ['还没有打开的单据', '请从「我审批的」或「我提交的」列表中选择一条', 'm-approvals'],
+    'sysmsg-detail': ['还没有打开的消息', '请从系统消息列表中选择一条查看原文', 'm-sysmsg'],
+    'task-detail': ['还没有打开的任务', '请从任务中心的「执行中」或「已派出」进入', 'm-mywork'],
+    'report-detail': ['还没有打开的汇报', '请从「看汇报」中选择一条，查看正文与评论', 'm-report'],
+    'm-work-detail': ['还没有打开的工作项', '请从工作台列表中选择一条查看详情', 'm-todo'],
+    'notice-detail': ['还没有打开的公告', '请从公告列表中选择一条查看全文', 'm-notice']
+  };
+  var EMPTY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg>';
+
+  function markEmpty(scrId){
+    var meta = EMPTY_DETAIL[scrId];
+    var s = screens[findById(scrId)];
+    if (!meta || !s) return;
+    var body = s.querySelector('.body');
+    if (!body || body.querySelector('.empty-detail')) return;
+    var d = document.createElement('div');
+    d.className = 'empty-detail';
+    d.innerHTML = '<span class="empty-detail__i">' + EMPTY_ICON + '</span>'
+      + '<b>' + meta[0] + '</b><p>' + meta[1] + '</p>'
+      + '<button data-go="' + meta[2] + '">去列表看看</button>';
+    body.insertBefore(d, body.firstChild);
+    body.dataset.empty = '1';
+    var act = s.querySelector('.actbar');
+    if (act) act.style.display = 'none';
+  }
+
+  function clearEmpty(scrId){
+    var s = screens[findById(scrId)];
+    if (!s) return;
+    var body = s.querySelector('.body');
+    if (!body) return;
+    body.removeAttribute('data-empty');
+    var d = body.querySelector('.empty-detail');
+    if (d) d.style.display = 'none';
+    var act = s.querySelector('.actbar');
+    if (act) act.style.display = '';
+  }
+
+  Object.keys(EMPTY_DETAIL).forEach(markEmpty);
+
+  /* 其余模块：搜索框按屏过滤（审批台账 / 发起申请 / 会话 / 通讯录 / 花名册 / 客户） */
+  (function initModuleSearch(){
+    [].forEach.call(document.querySelectorAll('.searchbar[data-search]'), function(box){
+      var scr = box.closest('.screen');
+      if (!scr) return;
+      var inp = box.querySelector('input');
+      var sel = box.getAttribute('data-search') || '.cell';
+      var body = scr.querySelector('.body');
+      if (!inp || !body) return;
+
+      var tip = document.createElement('div');
+      tip.className = 'empty';
+      tip.style.display = 'none';
+      tip.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg><span>没有找到相关内容</span>';
+      body.appendChild(tip);
+
+      inp.addEventListener('input', function(){
+        var k = inp.value.trim().toLowerCase();
+        var total = 0;
+        [].forEach.call(scr.querySelectorAll(sel), function(it){
+          var hit = !k || (it.textContent || '').toLowerCase().indexOf(k) > -1;
+          it.style.display = hit ? '' : 'none';
+          if (hit) total++;
+        });
+        [].forEach.call(scr.querySelectorAll('.card'), function(c){
+          if (!c.querySelector(sel)) return;
+          if (!k) { c.style.display = ''; return; }
+          var vis = [].filter.call(c.querySelectorAll(sel), function(x){ return x.style.display !== 'none'; }).length;
+          c.style.display = vis ? '' : 'none';
+        });
+        [].forEach.call(scr.querySelectorAll('.sec-hd, .group-hd'), function(h){
+          if (!k) { h.style.display = ''; return; }
+          var n = h.nextElementSibling;
+          h.style.display = (n && n.style.display !== 'none') ? '' : 'none';
+        });
+        [].forEach.call(scr.querySelectorAll('.tipbar'), function(tb){ tb.style.display = k ? 'none' : ''; });
+        tip.style.display = total ? 'none' : 'flex';
+        if (!k && scr.querySelector('[data-cat]')) runFilters(scr);
+      });
+    });
+  })();
+
+  /* 应用中心：搜索框真过滤（此前是静态占位，点了没反应） */
+  (function initAppSearch(){
+    var scr = screens[findById('m-apps')];
+    if (!scr) return;
+    var inp = scr.querySelector('#appSearch input');
+    var body = scr.querySelector('.body');
+    if (!inp || !body) return;
+
+    var tipEl = document.createElement('div');
+    tipEl.className = 'empty';
+    tipEl.style.display = 'none';
+    tipEl.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg><span>没有匹配的应用</span>';
+    body.appendChild(tipEl);
+
+    inp.addEventListener('input', function(){
+      var k = inp.value.trim().toLowerCase();
+      var total = 0;
+      [].forEach.call(scr.querySelectorAll('.grid4'), function(g){
+        var shown = 0;
+        [].forEach.call(g.querySelectorAll('.app'), function(a){
+          var hit = !k || (a.textContent || '').toLowerCase().indexOf(k) > -1;
+          a.style.display = hit ? '' : 'none';
+          if (hit) shown++;
+        });
+        g.style.display = shown ? '' : 'none';
+        var hd = g.previousElementSibling;
+        if (hd && hd.classList.contains('sec-hd')) {
+          hd.style.display = shown ? '' : 'none';
+          var hdem = hd.querySelector('em');
+          if (hdem) {
+            if (hdem.dataset.orig === undefined) hdem.dataset.orig = hdem.textContent;
+            hdem.textContent = k ? (shown + ' 个模块') : hdem.dataset.orig;
+          }
+        }
+        total += shown;
+      });
+      tipEl.style.display = total ? 'none' : 'flex';
+    });
+  })();
+
+  /* ==================== 算薪试算：真实计算 ==================== */
+  var CITIES = {
+    hz: { n:'杭州', t:'一类地区', base:[4462, 24060],
+          p:{pen:8, med:2, unemp:0.5, fund:12}, c:{pen:14, med:9.5, unemp:0.5, inj:0.4, fund:12} },
+    sh: { n:'上海', t:'一类地区', base:[7384, 36921],
+          p:{pen:8, med:2, unemp:0.5, fund:7}, c:{pen:16, med:9.5, unemp:0.5, inj:0.26, fund:7} },
+    bj: { n:'北京', t:'一类地区', base:[6821, 35283],
+          p:{pen:8, med:2, unemp:0.5, fund:12}, c:{pen:16, med:9.8, unemp:0.5, inj:0.4, fund:12} },
+    sz: { n:'深圳', t:'二类地区', base:[2360, 27927],
+          p:{pen:8, med:2, unemp:0.3, fund:5}, c:{pen:15, med:5.2, unemp:0.7, inj:0.28, fund:5} },
+    cd: { n:'成都', t:'二类地区', base:[4246, 21228],
+          p:{pen:8, med:2, unemp:0.4, fund:6}, c:{pen:16, med:8.5, unemp:0.6, inj:0.2, fund:6} }
+  };
+  var REGIONS = {
+    '浙江省': ['杭州市', '宁波市', '温州市', '绍兴市', '嘉兴市'],
+    '上海市': ['上海市'],
+    '北京市': ['北京市'],
+    '江苏省': ['南京市', '苏州市', '无锡市'],
+    '广东省': ['广州市', '深圳市', '东莞市', '佛山市'],
+    '四川省': ['成都市', '绵阳市'],
+    '湖北省': ['武汉市', '宜昌市'],
+    '山东省': ['济南市', '青岛市']
+  };
+  var CITY_KEY = {
+    '杭州市':'hz', '宁波市':'hz', '温州市':'hz', '绍兴市':'hz', '嘉兴市':'hz',
+    '上海市':'sh', '北京市':'bj',
+    '南京市':'sh', '苏州市':'sh', '无锡市':'sh',
+    '广州市':'sz', '深圳市':'sz', '东莞市':'sz', '佛山市':'sz',
+    '成都市':'cd', '绵阳市':'cd', '武汉市':'cd', '宜昌市':'cd',
+    '济南市':'cd', '青岛市':'cd'
+  };
+  var calcCity = 'hz';
+  var calcProv = '浙江省';
+  var calcCityName = '杭州市';
+  var calcYear = 2026;
+  var calcMonth = 11;
+  var calcRates = null;
+
+  function csNum(id){
+    var el = document.getElementById(id);
+    if (!el) return 0;
+    var v = parseFloat(String(el.value).replace(/[^\d.]/g, ''));
+    return isNaN(v) ? 0 : v;
+  }
+  function csFmt(n){ return (Math.round(n * 100) / 100).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function csFmt0(n){ return Math.round(n).toLocaleString('zh-CN'); }
+
+  function csTax(x){
+    var T = [[3000,0.03,0],[12000,0.1,210],[25000,0.2,1410],[35000,0.25,2660],[55000,0.3,4410],[80000,0.35,7160],[Infinity,0.45,15160]];
+    for (var i = 0; i < T.length; i++){ if (x <= T[i][0]) return Math.max(0, x * T[i][1] - T[i][2]); }
+    return 0;
+  }
+
+  function csRates(){
+    if (calcRates) return calcRates;
+    var c = CITIES[calcCity];
+    return { p_pen:c.p.pen, p_med:c.p.med, p_unemp:c.p.unemp, p_fund:c.p.fund,
+             c_pen:c.c.pen, c_med:c.c.med, c_unemp:c.c.unemp, c_inj:c.c.inj, c_fund:c.c.fund };
+  }
+
+  function csCalc(){
+    var r = csRates(), c = CITIES[calcCity];
+    var pay = csNum('csPay'), extra = csNum('csExtra');
+    var rawSoc = csNum('csBaseSoc'), rawFund = csNum('csBaseFund');
+    var baseSoc = rawSoc ? Math.min(c.base[1], Math.max(c.base[0], rawSoc)) : 0;
+    var baseFund = rawFund ? Math.min(c.base[1], Math.max(c.base[0], rawFund)) : 0;
+    var pSoc = baseSoc * (r.p_pen + r.p_med + r.p_unemp) / 100;
+    var pFund = baseFund * r.p_fund / 100;
+    var cSoc = baseSoc * (r.c_pen + r.c_med + r.c_unemp + r.c_inj) / 100;
+    var cFund = baseFund * r.c_fund / 100;
+    var taxable = Math.max(0, pay - pSoc - pFund - 5000 - extra);
+    var tax = csTax(taxable);
+    return { baseSoc:baseSoc, baseFund:baseFund, pay:pay, extra:extra, r:r, pSoc:pSoc, pFund:pFund,
+             cSoc:cSoc, cFund:cFund, tax:tax, net:pay - pSoc - pFund - tax,
+             cost:pay + cSoc + cFund, deduct:pSoc + pFund + tax };
+  }
+
+  function csSync(){
+    var c = CITIES[calcCity], h = csCalc();
+    var rawSoc = csNum('csBaseSoc'), rawFund = csNum('csBaseFund');
+    var warn = document.getElementById('csWarn');
+    var msgs = [];
+    if (!(h.pay > 0)) msgs.push('请填写应发工资');
+    var outSoc = rawSoc && (rawSoc < c.base[0] || rawSoc > c.base[1]);
+    var outFund = rawFund && (rawFund < c.base[0] || rawFund > c.base[1]);
+    if (outSoc || outFund) {
+      msgs.push(calcCityName + '基数区间 ' + csFmt0(c.base[0]) + '–' + csFmt0(c.base[1]) + '，已按区间计');
+    }
+    if (warn) { warn.style.display = msgs.length ? '' : 'none'; warn.textContent = msgs.join(' · '); }
+    var go = document.getElementById('csGo');
+    if (go) { if (h.pay > 0) go.removeAttribute('disabled'); else go.setAttribute('disabled', ''); }
+    var t = document.getElementById('csHintTxt');
+    if (t) t.innerHTML = '按当前参数估算：企业成本 <b>¥ ' + csFmt0(h.cost) + '</b>，个人到手 <b>¥ ' + csFmt0(h.net) + '</b>。';
+    var tag = document.getElementById('csRateTag');
+    if (tag) tag.textContent = calcRates ? '已自定义' : ('已按' + calcCityName + '默认');
+    var cityEl = document.getElementById('csCity');
+    if (cityEl) cityEl.textContent = calcProv + ' · ' + calcCityName;
+    var tipEl = document.getElementById('csCityTip');
+    if (tipEl) tipEl.textContent = '已按' + calcCityName + ' 2026 年社保口径预填，可直接改数字。';
+    csSyncMonth();
+  }
+
+  function csRenderResult(){
+    var h = csCalc(), c = CITIES[calcCity];
+    var set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
+    set('rsCost', '¥ ' + csFmt0(h.cost));
+    set('rsNet', '¥ ' + csFmt0(h.net));
+    set('rsDeduct', '¥ ' + csFmt0(h.deduct));
+    set('rsComp', '¥ ' + csFmt0(h.cSoc + h.cFund));
+    set('rsP1', calcProv + ' · ' + calcCityName);
+    set('rsP2', calcYear + ' 年 ' + calcMonth + ' 月');
+    set('rsP3', csFmt(h.pay));
+    set('rsP4', csFmt0(h.baseSoc) + ' / ' + csFmt0(h.baseFund));
+    set('rsP5', h.r.p_fund + '% / ' + h.r.c_fund + '%');
+    set('rsP6', csFmt0(h.extra) + ' 元/月');
+    set('rsC1', csFmt(h.pay));
+    set('rsC2', csFmt(h.cSoc));
+    set('rsC3', csFmt(h.cFund));
+    set('rsC4', csFmt(h.cost));
+    set('rsD1', csFmt(h.pSoc));
+    set('rsD2', csFmt(h.pFund));
+    set('rsD3', csFmt(h.tax));
+  }
+
+  function csRenderProv(){
+    var l = document.getElementById('provList');
+    if (!l) return;
+    l.innerHTML = Object.keys(REGIONS).map(function(p){
+      return '<div class="picker__i' + (p === calcProv ? ' is-on' : '') + '" data-prov="' + p + '">' + p + '</div>';
+    }).join('');
+  }
+
+  function csRenderCities(){
+    var r = document.getElementById('cityList');
+    if (!r) return;
+    r.innerHTML = (REGIONS[calcProv] || []).map(function(cn){
+      return '<div class="picker__i' + (cn === calcCityName ? ' is-on' : '') + '" data-city="' + cn + '">' + cn + '</div>';
+    }).join('');
+  }
+
+  function csRenderMonth(){
+    var y = document.getElementById('yearList'), m = document.getElementById('monthList');
+    if (!y || !m) return;
+    y.innerHTML = [2025, 2026, 2027].map(function(v){
+      return '<div class="picker__i' + (v === calcYear ? ' is-on' : '') + '" data-year="' + v + '">' + v + ' 年</div>';
+    }).join('');
+    m.innerHTML = [1,2,3,4,5,6,7,8,9,10,11,12].map(function(v){
+      return '<div class="picker__i' + (v === calcMonth ? ' is-on' : '') + '" data-month="' + v + '">' + v + ' 月</div>';
+    }).join('');
+  }
+
+  function csSyncMonth(){
+    var el = document.getElementById('csMonth');
+    if (el) el.textContent = calcYear + ' 年 ' + calcMonth + ' 月';
+  }
+
+  function csPickProv(p){
+    if (!REGIONS[p]) return;
+    calcProv = p;
+    var list = REGIONS[p];
+    if (list.indexOf(calcCityName) < 0) calcCityName = list[0] || calcCityName;
+    csRenderProv();
+    csRenderCities();
+  }
+
+  function csFillRates(){
+    var r = csRates();
+    [].forEach.call(document.querySelectorAll('.cs-rate'), function(i){
+      if (r[i.dataset.r] != null) i.value = r[i.dataset.r];
+    });
+  }
+
+  function csPickCity(name){
+    if (!name) return;
+    calcCityName = name;
+    calcCity = CITY_KEY[name] || 'hz';
+    calcRates = null;
+    var c = CITIES[calcCity];
+    ['csBaseSoc', 'csBaseFund'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      var v = parseFloat(el.value) || 10000;
+      el.value = Math.round(Math.min(c.base[1], Math.max(c.base[0], v)));
+    });
+    csFillRates();
+    csRenderCities();
+    csSync();
+    closeSheet('citySheet');
+    var panel = document.getElementById('csRatePanel');
+    var tg = document.getElementById('csRateToggle');
+    if (panel) panel.style.display = '';
+    if (tg) tg.textContent = '收起';
+    tip('已切换到' + name + '，已套用当地费率');
+  }
+
+  function csToggleRate(){
+    var p = document.getElementById('csRatePanel');
+    var t = document.getElementById('csRateToggle');
+    if (!p) return;
+    var open = p.style.display === 'none';
+    p.style.display = open ? '' : 'none';
+    if (t) t.textContent = open ? '收起' : '展开';
+  }
+
+  function csReadRates(){
+    var o = {};
+    [].forEach.call(document.querySelectorAll('.cs-rate'), function(i){
+      var v = parseFloat(i.value);
+      o[i.dataset.r] = isNaN(v) ? 0 : v;
+    });
+    calcRates = o;
+  }
+
+  function csResetRates(){
+    calcRates = null;
+    csFillRates();
+    csSync();
+    tip('已恢复' + CITIES[calcCity].n + '默认费率');
+  }
+
+  (function initCalcSalary(){
+    if (!document.getElementById('csPay')) return;
+    ['csPay', 'csBaseSoc', 'csBaseFund', 'csExtra'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', csSync);
+    });
+    [].forEach.call(document.querySelectorAll('.cs-rate'), function(i){
+      i.addEventListener('input', function(){ csReadRates(); csSync(); });
+    });
+    csRenderProv();
+    csRenderCities();
+    csRenderMonth();
+    csSync();
+  })();
+
+  /* ==================== 房贷测算：对齐 PC 规则 ==================== */
+  var LOAN_POLICY = {
+    hz: { n:'杭州', pMax:500000, fMax:1000000, minDown:20, maxYears:30, balMul:15, priceRatio:80, depFactor:0.6 },
+    sh: { n:'上海', pMax:500000, fMax:1000000, minDown:20, maxYears:30, balMul:15, priceRatio:80, depFactor:0.6 },
+    bj: { n:'北京', pMax:600000, fMax:1200000, minDown:20, maxYears:30, balMul:15, priceRatio:80, depFactor:0.6 },
+    sz: { n:'深圳', pMax:500000, fMax:900000, minDown:20, maxYears:30, balMul:15, priceRatio:80, depFactor:0.6 },
+    cd: { n:'成都', pMax:400000, fMax:700000, minDown:20, maxYears:30, balMul:15, priceRatio:80, depFactor:0.6 }
+  };
+  var LOAN_RATE = { first: { short: 2.1, long: 2.6 }, second: { short: 2.525, long: 3.075 } };
+
+  var lnState = {
+    price: 400, downPct: 20, houseNo: 'first', houseType: 'new', borrower: 'single',
+    type: 'combo', years: 30, repay: 'bx'
+  };
+  var lnCity = 'hz', lnProv = '浙江省', lnCityName = '杭州市';
+  var lnShowAll = false;
+
+  function r2(x){ return Math.round(x * 100) / 100; }
+  function lnWan(x){
+    var s = (Math.round(x) / 10000).toFixed(2);
+    return s.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1') + ' 万';
+  }
+  function lnNum(id, def){
+    var el = document.getElementById(id);
+    if (!el) return def || 0;
+    var v = parseFloat(String(el.value).replace(/[^\d.]/g, ''));
+    return isNaN(v) ? (def || 0) : v;
+  }
+
+  function amortize(P, annual, n, mode){
+    var i = annual / 100 / 12;
+    var balance = Math.max(0, P);
+    var rows = [];
+    if (P <= 0 || n <= 0) return { rows: rows, totalInterest: 0, totalPay: 0, first: 0, last: 0 };
+    var k, interest, principal, pay;
+    if (mode === 'bj') {
+      var each = r2(P / n);
+      for (k = 1; k <= n; k++) {
+        interest = r2(balance * i);
+        principal = k === n ? r2(balance) : each;
+        pay = r2(principal + interest);
+        balance = Math.max(0, r2(balance - principal));
+        rows.push({ k:k, pay:pay, principal:principal, interest:interest, balance:balance });
+      }
+    } else {
+      var m = i > 0 ? P * i * Math.pow(1 + i, n) / (Math.pow(1 + i, n) - 1) : P / n;
+      var monthly = r2(m);
+      for (k = 1; k <= n; k++) {
+        interest = r2(balance * i);
+        principal = k === n ? r2(balance) : r2(monthly - interest);
+        pay = r2(principal + interest);
+        balance = Math.max(0, r2(balance - principal));
+        rows.push({ k:k, pay:pay, principal:principal, interest:interest, balance:balance });
+      }
+    }
+    var ti = r2(rows.reduce(function(t, r){ return t + r.interest; }, 0));
+    return { rows: rows, totalInterest: ti, totalPay: r2(P + ti), first: rows[0].pay, last: rows[rows.length - 1].pay };
+  }
+
+  function lnDownCalc(){
+    var price = Math.max(0, lnNum('lnPrice')) * 10000;
+    var pct = Math.min(100, Math.max(0, lnState.downPct));
+    var down = r2(price * pct / 100);
+    return { price: price, pct: pct, down: down, loan: r2(price - down) };
+  }
+
+  function lnCapCalc(){
+    var P = LOAN_POLICY[lnCity] || LOAN_POLICY.hz;
+    var years = Math.min(P.maxYears, Math.max(1, lnState.years));
+    var couple = lnState.borrower === 'couple';
+    var bal = Math.max(0, lnNum('lnBal')) + (couple ? Math.max(0, lnNum('lnCoBal')) : 0);
+    var mon = Math.max(0, lnNum('lnMonthly')) + (couple ? Math.max(0, lnNum('lnCoMonthly')) : 0);
+    var balanceCap = r2(bal * P.balMul);
+    var depositCap = r2(mon * 12 * years * P.depFactor);
+    var priceCap = r2(lnDownCalc().price * P.priceRatio / 100);
+    var limitCap = couple ? P.fMax : P.pMax;
+    return { P: P, years: years, couple: couple, balanceCap: balanceCap, depositCap: depositCap,
+             priceCap: priceCap, limitCap: limitCap,
+             cap: Math.max(0, r2(Math.min(balanceCap, depositCap, priceCap, limitCap))) };
+  }
+
+  function lnHfRateCalc(){
+    var r = LOAN_RATE[lnState.houseNo === 'second' ? 'second' : 'first'];
+    return lnState.years <= 5 ? r.short : r.long;
+  }
+
+  function lnCalc(){
+    var d = lnDownCalc(), cap = lnCapCalc();
+    var useY = Math.max(1, Math.min(cap.P.maxYears, Math.round(lnState.years) || 1));
+    var n = useY * 12;
+    var type = lnState.type;
+    var hfAmt = 0;
+    if (type === 'hf') hfAmt = Math.min(d.loan, cap.cap);
+    else if (type === 'combo') hfAmt = Math.min(Math.max(lnNum('lnHfAmt', cap.cap), 0), Math.min(d.loan, cap.cap));
+    hfAmt = r2(hfAmt);
+    var cmAmt = type === 'combo' ? r2(d.loan - hfAmt) : (type === 'cm' ? d.loan : 0);
+    var hfRate = lnHfRateCalc();
+    var cmRate = Math.max(0, lnNum('lnCmRate', 3.1));
+    var hf = amortize(hfAmt, hfRate, n, lnState.repay);
+    var cm = amortize(cmAmt, cmRate, n, lnState.repay);
+    var rows = [];
+    for (var k = 1; k <= n; k++) {
+      var a = hf.rows[k - 1], b = cm.rows[k - 1];
+      var hp = a ? a.pay : 0, cp = b ? b.pay : 0;
+      rows.push({
+        k: k, hfPay: hp, cmPay: cp, pay: r2(hp + cp),
+        principal: r2((a ? a.principal : 0) + (b ? b.principal : 0)),
+        interest: r2((a ? a.interest : 0) + (b ? b.interest : 0)),
+        balance: r2((a ? a.balance : 0) + (b ? b.balance : 0))
+      });
+    }
+    return {
+      d: d, cap: cap, n: n, type: type, hfAmt: hfAmt, cmAmt: cmAmt, hfRate: hfRate, cmRate: cmRate,
+      hf: hf, cm: cm, rows: rows,
+      totalPay: r2(hf.totalPay + cm.totalPay),
+      totalInterest: r2(hf.totalInterest + cm.totalInterest),
+      covered: r2(hfAmt + cmAmt),
+      gap: r2(d.loan - hfAmt - cmAmt),
+      first: rows.length ? rows[0].pay : 0,
+      last: rows.length ? rows[rows.length - 1].pay : 0
+    };
+  }
+
+  function lnSyncChips(){
+    [].forEach.call(document.querySelectorAll('#lnDownChips .chip'), function(c){
+      c.classList.toggle('is-on', +c.getAttribute('data-down') === lnState.downPct);
+    });
+    [].forEach.call(document.querySelectorAll('#lnYearChips .chip'), function(c){
+      c.classList.toggle('is-on', +c.getAttribute('data-ln-year') === lnState.years);
+    });
+  }
+
+  function lnSync(){
+    var maxY = (LOAN_POLICY[lnCity] || LOAN_POLICY.hz).maxYears;
+    var pctEl = document.getElementById('lnDownPct');
+    if (pctEl) {
+      var rawP = String(pctEl.value).replace(/[^\d.]/g, '');
+      var pv = rawP === '' ? 0 : (parseFloat(rawP) || 0);
+      if (pv > 100) { pv = 100; pctEl.value = 100; }
+      lnState.downPct = pv;
+    }
+    var yrEl = document.getElementById('lnYear');
+    if (yrEl) {
+      var rawY = String(yrEl.value).replace(/[^\d.]/g, '');
+      var yv = rawY === '' ? 0 : Math.round(parseFloat(rawY) || 0);
+      if (yv > maxY) { yv = maxY; yrEl.value = maxY; }
+      lnState.years = yv;
+    }
+    lnSyncChips();
+    var couple = lnState.borrower === 'couple';
+    var setLbl = function(id, txt){ var e = document.getElementById(id); if (e) e.textContent = txt; };
+    setLbl('lnLblBal', couple ? '主贷人余额' : '账户余额');
+    setLbl('lnLblMon', couple ? '主贷人月缴存' : '月缴存额');
+    setLbl('lnLblYears', couple ? '主贷人缴存年限' : '缴存年限');
+    var d = lnDownCalc(), cap = lnCapCalc(), h = lnCalc();
+    var set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
+    set('lnCity', lnProv + ' · ' + lnCityName);
+    set('lnCityTip', '已按' + lnCityName + '公积金政策预填，可直接改数字。');
+    set('lnPolicyHint', '首付不低于 ' + cap.P.minDown + '% · 最长 ' + cap.P.maxYears + ' 年');
+    set('lnDownAmt', lnWan(d.down));
+    set('lnNeedAmt', lnWan(d.loan));
+    set('lnCapTxt', '可贷额度 ' + lnWan(cap.cap));
+    set('lnCapDetail', '余额倍数 ' + lnWan(cap.balanceCap) + ' · 缴存能力 ' + lnWan(cap.depositCap)
+      + ' · 房价比例 ' + lnWan(cap.priceCap) + ' · 城市上限 ' + lnWan(cap.limitCap));
+    set('lnHfRate', lnHfRateCalc().toFixed(3) + '%（' + (lnState.houseNo === 'second' ? '二套' : '首套')
+      + ' · ' + (lnState.years <= 5 ? '5 年（含）以下' : '5 年以上') + '）');
+    set('lnCmAmt', lnWan(h.cmAmt));
+
+    var hfEl = document.getElementById('lnHfAmt');
+    if (hfEl) {
+      var inputVal = lnNum('lnHfAmt', -1);
+      var target = lnState.type === 'hf' ? Math.min(d.loan, cap.cap)
+        : Math.min(Math.max(inputVal < 0 ? cap.cap : inputVal, 0), Math.min(d.loan, cap.cap));
+      if (hfEl !== document.activeElement && Math.abs(inputVal - target) > 0.5) {
+        hfEl.value = Math.round(target);
+      }
+    }
+
+    var hfRow = document.getElementById('lnHfRow');
+    if (hfRow) hfRow.style.display = lnState.type === 'cm' ? 'none' : '';
+    var hfRateRow = document.getElementById('lnHfRateRow');
+    if (hfRateRow) hfRateRow.style.display = lnState.type === 'cm' ? 'none' : '';
+    var cmRateRow = document.getElementById('lnCmRateRow');
+    if (cmRateRow) cmRateRow.style.display = lnState.type === 'hf' ? 'none' : '';
+
+    var t = document.getElementById('lnHintTxt');
+    if (t) {
+      t.innerHTML = (lnState.repay === 'bj'
+        ? '首月月供 <b>¥ ' + csFmt0(h.first) + '</b>，末月 <b>¥ ' + csFmt0(h.last) + '</b>'
+        : '月供 <b>¥ ' + csFmt0(h.first) + '</b>')
+        + ' · 利息合计 <b>' + lnWan(h.totalInterest) + '</b>';
+    }
+
+    var msgs = [];
+    if (!(d.price > 0)) msgs.push('请填写房屋总价');
+    if (!(lnState.years >= 1)) msgs.push('贷款年限需在 1–' + maxY + ' 年之间');
+    if (d.pct < cap.P.minDown) msgs.push('首付比例不得低于 ' + cap.P.minDown + '%');
+    if (lnState.type !== 'cm') {
+      if (lnNum('lnYearsPaid', 0) < 1) msgs.push('主贷人缴存需满 1 年');
+      if (lnState.borrower === 'couple' && lnNum('lnCoYears', 0) < 1) msgs.push('配偶缴存需满 1 年');
+    }
+    if (lnState.type !== 'hf' && (h.cmRate <= 0 || h.cmRate > 10)) msgs.push('商贷利率需在 0–10% 之间');
+    var w = document.getElementById('lnWarn');
+    if (w) { w.style.display = msgs.length ? '' : 'none'; w.textContent = msgs.join(' · '); }
+    var go = document.querySelector('[data-ln-go]');
+    if (go) { if (msgs.length) go.setAttribute('disabled', ''); else go.removeAttribute('disabled'); }
+  }
+
+  function lnRender(){
+    var h = lnCalc();
+    var set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
+    var typeName = h.type === 'hf' ? '纯公积金' : (h.type === 'cm' ? '纯商业' : '组合贷');
+    set('lnMode', (lnState.repay === 'bj' ? '首月月供合计' : '月供合计') + ' · ' + typeName);
+    set('lnPay', '¥ ' + csFmt0(h.first));
+    set('lnPayFoot', lnState.repay === 'bj'
+      ? '末月 ¥ ' + csFmt0(h.last) + ' · 共 ' + h.n + ' 期 · 月供逐月递减'
+      : typeName + ' · 共 ' + h.n + ' 期 · 等额本息');
+    set('lnAmt', lnWan(h.covered));
+    set('lnTotal', lnWan(h.totalPay));
+    set('lnInt', lnWan(h.totalInterest));
+
+    var gapBox = document.getElementById('lnGapBox');
+    if (gapBox) {
+      if (h.gap > 0) {
+        gapBox.style.display = '';
+        var gt = document.getElementById('lnGapTxt');
+        if (gt) gt.textContent = '公积金额度不足：贷款需求 ' + lnWan(h.d.loan) + '，纯公积金仅覆盖 '
+          + lnWan(h.covered) + '，缺口 ' + lnWan(h.gap) + '。可提高首付或改为组合贷。';
+      } else gapBox.style.display = 'none';
+    }
+
+    var ps = document.getElementById('lnParams');
+    if (ps) {
+      var rateTxt = (h.hfAmt > 0 ? '公积金 ' + h.hfRate.toFixed(3) + '%' : '')
+        + (h.hfAmt > 0 && h.cmAmt > 0 ? ' · ' : '')
+        + (h.cmAmt > 0 ? '商贷 ' + h.cmRate.toFixed(2) + '%' : '');
+      var rows = [
+        ['城市', lnProv + ' · ' + lnCityName],
+        ['房屋总价 / 首付', lnWan(h.d.price) + ' · ' + h.d.pct + '%（' + lnWan(h.d.down) + '）'],
+        ['贷款需求', lnWan(h.d.loan)],
+        ['贷款类型', typeName + ' · ' + (lnState.houseNo === 'second' ? '二套' : '首套')
+          + ' · ' + (lnState.houseType === 'new' ? '新房' : '二手房')],
+        ['公积金 / 商贷', lnWan(h.hfAmt) + ' / ' + lnWan(h.cmAmt)],
+        ['利率', rateTxt || '—'],
+        ['期限 / 还款方式', lnState.years + ' 年（' + h.n + ' 期） · ' + (lnState.repay === 'bj' ? '等额本金' : '等额本息')],
+        ['借款人', (lnState.borrower === 'couple' ? '夫妻双方' : '单人') + ' · 可贷额度 ' + lnWan(h.cap.cap)]
+      ];
+      ps.innerHTML = rows.map(function(r){
+        return '<div class="payline"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>';
+      }).join('');
+    }
+
+    var first = h.rows[0] || { principal: 0, interest: 0 };
+    var ratio = h.first ? (first.principal / h.first * 100) : 0;
+    set('lnRatio', '本金占比 ' + ratio.toFixed(1) + '%');
+    var bp = document.getElementById('lnBarP'), bi = document.getElementById('lnBarI');
+    if (bp) bp.style.width = ratio.toFixed(1) + '%';
+    if (bi) bi.style.width = (100 - ratio).toFixed(1) + '%';
+    set('lnPrin', '本金 ' + csFmt(first.principal));
+    set('lnInt1', '利息 ' + csFmt(first.interest));
+
+    var box = document.getElementById('lnRows');
+    if (box) {
+      var list = lnShowAll ? h.rows : h.rows.slice(0, 6);
+      box.innerHTML = list.map(function(r){
+        return '<div class="payline"><span>第 ' + r.k + ' 期</span><span>' + csFmt(r.pay) + '</span></div>';
+      }).join('');
+    }
+    var more = document.querySelector('[data-ln-more]');
+    if (more) more.textContent = lnShowAll ? '收起明细' : ('展开全部 ' + h.n + ' 期');
+  }
+
+  function lnRenderProv(){
+    var l = document.getElementById('lnProvList');
+    if (!l) return;
+    l.innerHTML = Object.keys(REGIONS).map(function(p){
+      return '<div class="picker__i' + (p === lnProv ? ' is-on' : '') + '" data-lnprov="' + p + '">' + p + '</div>';
+    }).join('');
+  }
+
+  function lnRenderCity(){
+    var r = document.getElementById('lnCityList');
+    if (!r) return;
+    r.innerHTML = (REGIONS[lnProv] || []).map(function(cn){
+      return '<div class="picker__i' + (cn === lnCityName ? ' is-on' : '') + '" data-lncity="' + cn + '">' + cn + '</div>';
+    }).join('');
+  }
+
+  function lnPickProv(p){
+    if (!REGIONS[p]) return;
+    lnProv = p;
+    var list = REGIONS[p];
+    if (list.indexOf(lnCityName) < 0) lnCityName = list[0] || lnCityName;
+    lnRenderProv();
+    lnRenderCity();
+  }
+
+  function lnPickCity(name){
+    if (!name) return;
+    lnCityName = name;
+    lnCity = CITY_KEY[name] || 'hz';
+    lnRenderCity();
+    closeSheet('loanCitySheet');
+    lnSync();
+    tip('已切换到' + name);
+  }
+
+  function lnChipClick(el){
+    var box = el.parentElement;
+    if (el.hasAttribute('data-down')) {
+      lnState.downPct = +el.getAttribute('data-down');
+      var di = document.getElementById('lnDownPct');
+      if (di) di.value = lnState.downPct;
+    }
+    if (el.hasAttribute('data-no')) lnState.houseNo = el.getAttribute('data-no');
+    if (el.hasAttribute('data-htype')) lnState.houseType = el.getAttribute('data-htype');
+    if (el.hasAttribute('data-borrower')) lnState.borrower = el.getAttribute('data-borrower');
+    if (el.hasAttribute('data-kind')) lnState.type = el.getAttribute('data-kind');
+    if (el.hasAttribute('data-repay')) lnState.repay = el.getAttribute('data-repay');
+    if (el.hasAttribute('data-ln-year')) {
+      lnState.years = +el.getAttribute('data-ln-year');
+      var yi = document.getElementById('lnYear');
+      if (yi) yi.value = lnState.years;
+    }
+    [].forEach.call(box.querySelectorAll('.chip'), function(c){ c.classList.toggle('is-on', c === el); });
+    var co = document.getElementById('lnCoRows');
+    if (co) co.style.display = lnState.borrower === 'couple' ? '' : 'none';
+    lnSync();
+  }
+
+  (function initLoan(){
+    if (!document.getElementById('lnPrice')) return;
+    ['lnPrice', 'lnBal', 'lnMonthly', 'lnYearsPaid', 'lnCoBal', 'lnCoMonthly', 'lnCoYears', 'lnHfAmt', 'lnCmRate', 'lnDownPct', 'lnYear'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', lnSync);
+    });
+    lnRenderProv();
+    lnRenderCity();
+    lnSync();
+  })();
+
+  /* ==================== 测算记录：编辑与删除 ==================== */
+  function calcToggleEdit(btn){
+    var scr = screens[findById('calc-history')];
+    if (!scr) return;
+    var on = !scr.classList.contains('is-editing');
+    scr.classList.toggle('is-editing', on);
+    if (btn) btn.textContent = on ? '完成' : '管理';
+    var bar = document.getElementById('calcEditBar');
+    if (bar) bar.style.display = on ? '' : 'none';
+    var ab = document.querySelector('[data-calc-all]');
+    if (ab) ab.textContent = '全选';
+    [].forEach.call(scr.querySelectorAll('[data-calc-row]'), function(r){ r.classList.remove('is-sel'); });
+    calcSyncDel();
+  }
+
+  function calcSyncDel(){
+    var scr = screens[findById('calc-history')];
+    if (!scr) return;
+    var n = scr.querySelectorAll('[data-calc-row].is-sel').length;
+    var btn = document.getElementById('calcDelBtn');
+    if (btn) {
+      btn.textContent = '删除 ' + n + ' 项';
+      if (n) btn.removeAttribute('disabled'); else btn.setAttribute('disabled', '');
+    }
+  }
+
+  function calcSelectAll(){
+    var scr = screens[findById('calc-history')];
+    if (!scr) return;
+    var rows = [].slice.call(scr.querySelectorAll('[data-calc-row]'));
+    if (!rows.length) return;
+    var allSel = rows.every(function(r){ return r.classList.contains('is-sel'); });
+    rows.forEach(function(r){ r.classList.toggle('is-sel', !allSel); });
+    var b = document.querySelector('[data-calc-all]');
+    if (b) b.textContent = allSel ? '全选' : '全不选';
+    calcSyncDel();
+  }
+
+  function calcOpenDel(){
+    var scr = screens[findById('calc-history')];
+    if (!scr) return;
+    var n = scr.querySelectorAll('[data-calc-row].is-sel').length;
+    if (!n) return;
+    var t1 = document.getElementById('calcDelTitle');
+    if (t1) t1.textContent = '删除这 ' + n + ' 条记录？';
+    var sub = document.getElementById('calcDelSub');
+    if (sub) sub.textContent = n + ' 条记录删除后不可恢复。已「保存记录」或已分享给客户的那份不受影响。';
+    openSheet('calcDel');
+  }
+
+  function calcDoDel(){
+    var scr = screens[findById('calc-history')];
+    if (!scr) return;
+    var rows = [].slice.call(scr.querySelectorAll('[data-calc-row].is-sel'));
+    var n = rows.length;
+    rows.forEach(function(r){ r.remove(); });
+    closeSheet('calcDel');
+    calcToggleEditOff();
+    calcRecount();
+    var left = scr.querySelectorAll('[data-calc-row]').length;
+    var emp = scr.querySelector('[data-calc-empty]');
+    if (emp) emp.style.display = left ? 'none' : 'flex';
+    var card = document.getElementById('calcHistCard');
+    if (card) card.style.display = left ? '' : 'none';
+    if (scr.querySelector('[data-cat]')) runFilters(scr);
+    tip('已删除 ' + n + ' 条记录');
+  }
+
+  function calcToggleEditOff(){
+    var scr = screens[findById('calc-history')];
+    if (!scr) return;
+    scr.classList.remove('is-editing');
+    var nav = scr.querySelector('[data-nav-act]');
+    if (nav) nav.textContent = '管理';
+    var bar = document.getElementById('calcEditBar');
+    if (bar) bar.style.display = 'none';
+    var ab = document.querySelector('[data-calc-all]');
+    if (ab) ab.textContent = '全选';
+    [].forEach.call(scr.querySelectorAll('[data-calc-row]'), function(r){ r.classList.remove('is-sel'); });
+    calcSyncDel();
+  }
+
+  function calcRecount(){
+    var scr = screens[findById('calc-history')];
+    if (!scr) return;
+    var rows = [].slice.call(scr.querySelectorAll('[data-calc-row]'));
+    var a = 0, b = 0;
+    rows.forEach(function(r){
+      var c = r.dataset.cat || '';
+      if (c.indexOf('算薪') > -1) a++;
+      if (c.indexOf('房贷') > -1) b++;
+    });
+    var seg = scr.querySelectorAll('.seg button i');
+    if (seg.length >= 3) {
+      seg[0].textContent = rows.length;
+      seg[1].textContent = a;
+      seg[2].textContent = b;
+    }
   }
 
   function openSheet(id){
@@ -6265,6 +7594,18 @@ ul{margin:0;padding:0;list-style:none}
     s.classList.add('is-open');
     var mk = s.parentElement.querySelector('[data-mask="' + id + '"]');
     if (mk) mk.classList.add('is-open');
+    var ons = s.querySelectorAll('.picker__i.is-on');
+    if (ons.length) {
+      setTimeout(function(){
+        [].forEach.call(ons, function(on){
+          var box = on.parentElement;
+          if (!box) return;
+          var idx = [].indexOf.call(box.children, on);
+          var h = on.offsetHeight || 37;
+          box.scrollTop = Math.max(0, idx * h - box.clientHeight / 2 + h / 2);
+        });
+      }, 30);
+    }
   }
 
   function fillCert(d){
